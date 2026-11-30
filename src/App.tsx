@@ -181,7 +181,9 @@ function Hero({
     <section id="hero" className="section hero">
       <div className="hero-copy">
         <Reveal>
-          <p className="eyebrow">Portofolio · Perjalanan Magang</p>
+          <p className="eyebrow">
+            Portofolio · {profile.role} di {profile.company}
+          </p>
         </Reveal>
         <Reveal delay={80}>
           <h1 className="hero-title">

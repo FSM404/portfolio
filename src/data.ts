@@ -29,6 +29,8 @@ export type Skill = {
 export const profile = {
   name: "Fauzan Sammy Mochtar",
   initials: "FSM",
+  company: "BeOne Optima Solusi",
+  role: "Intern Fullstack",
   tagline:
     "Terus berusaha dan menyerahkan hasil akhir kepada Yang Maha Kuasa.",
   location: "Indonesia",
@@ -36,7 +38,7 @@ export const profile = {
   about: [
     "Awalnya saya hanya penasaran kenapa sebuah tombol bisa bereaksi ketika diklik. Rasa penasaran itu berubah menjadi ketertarikan yang lebih besar: dengan beberapa baris logika, kita bisa membuat hal-hal yang sebelumnya hanya ada di kepala.",
     "Saya termasuk orang yang suka mengeksplorasi hal baru, kadang random, selama itu menyenangkan, tidak menyusahkan orang lain, dan tetap bermanfaat di dunia maupun di akhirat. Prinsip sederhana itu yang saya bawa ketika memutuskan mendalami dunia programming.",
-    "Selama magang, saya belajar bahwa menulis kode hanyalah satu bagian. Saya juga perlu memahami bagaimana frontend dan backend saling bicara, bagaimana hasil diuji, dan bagaimana orang lain memakai apa yang kita bangun.",
+    "Selama magang sebagai Intern Fullstack di BeOne Optima Solusi, saya belajar bahwa menulis kode hanyalah satu bagian. Saya juga perlu memahami bagaimana frontend dan backend saling bicara, bagaimana hasil diuji, dan bagaimana orang lain memakai apa yang kita bangun. Tim intern di sini memakai AI sebagai alat bantu untuk mempercepat riset, debugging, dan dokumentasi — selama hasil akhirnya tetap saya pahami dan bisa saya jelaskan.",
   ],
   contacts: {
     email: "fauzan.sammy5@smk.belajar.id",
@@ -219,4 +221,5 @@ export const skillsAfter: Skill[] = [
   { name: "JMeter untuk uji beban", level: 3 },
   { name: "Realtime dengan Socket.IO", level: 3 },
   { name: "Aksesibilitas & responsivitas", level: 4 },
+  { name: "AI-assisted development", level: 4 },
 ];

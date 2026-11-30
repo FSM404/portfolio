@@ -1,6 +1,6 @@
 # Portofolio Perjalanan Magang — Fauzan Sammy Mochtar
 
-Portofolio satu halaman bertema **peta perjalanan magang**, dibangun dengan React + Vite + TypeScript dan siap di-deploy ke GitHub Pages.
+Portofolio satu halaman bertema **peta perjalanan magang** untuk Fauzan Sammy Mochtar, **Intern Fullstack di BeOne Optima Solusi**. Dibangun dengan React + Vite + TypeScript dan di-deploy ke GitHub Pages.
 
 ## Menjalankan lokal
 
