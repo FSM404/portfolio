@@ -1,0 +1,61 @@
+# Portofolio Perjalanan Magang — Fauzan Sammy Mochtar
+
+Portofolio satu halaman bertema **peta perjalanan magang**, dibangun dengan React + Vite + TypeScript dan siap di-deploy ke GitHub Pages.
+
+## Menjalankan lokal
+
+```bash
+npm install
+npm run dev
+```
+
+Build produksi:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Menambahkan foto
+
+Foto diri asli ada di `public/photo.jpg`. Versi tampilan hero memakai `public/photo-hd.webp` (upscale 2× jadi 2400×3200, sharpen ringan, WebP ~257 KB) supaya tetap tajam di layar besar tanpa file berat.
+
+Jika kedua file itu hilang, tampilan akan jatuh ke `public/photo-placeholder.svg` sebagai cadangan.
+
+Pastikan latar foto tidak memperlihatkan monitor, dokumen, papan tulis, atau informasi sensitif orang lain.
+
+## Mengubah konten
+
+Semua teks ada di `src/data.ts`:
+
+- `profile` — nama, tagline, tentang saya, dan kontak.
+- `projects` — daftar proyek magang.
+- `timeline` — jurnal per minggu.
+- `skillsBefore` / `skillsAfter` — perbandingan skill.
+
+Proyek ditulis secara umum: **masalah → peran → proses → hasil**. Tidak ada source code internal, kredensial, endpoint sensitif, JID, atau data klien di repo ini.
+
+Bagian kontak masih memuat placeholder LinkedIn karena URL profil belum tersedia. Ganti `contacts.linkedin` dan `contacts.linkedinLabel` di `src/data.ts` setelah profil siap.
+
+## Deploy ke GitHub Pages
+
+1. Buat repository GitHub dengan nama `portfolio` di akun `FSM404`.
+2. Push branch `main` ke repository tersebut.
+3. Di **Settings → Pages**, pilih **GitHub Actions** sebagai source.
+4. Workflow `.github/workflows/deploy.yml` akan build dan publish otomatis.
+
+Alamat akhir: `https://FSM404.github.io/portfolio/`
+
+`vite.config.ts` sudah memakai `base: "/portfolio/"`, jadi aset tidak rusak saat diakses dari path project.
+
+## Aksesibilitas & performa
+
+- Navigasi keyboard: skip link, focus ring, dan semua titik timeline adalah tombol.
+- Teks alternatif ada pada gambar.
+- Mode terang/gelap mengikuti preferensi sistem dan bisa diubah manual.
+- Animasi mengikuti `prefers-reduced-motion`.
+- Tidak ada font, ikon, gambar, atau library UI pihak ketiga; semua aset dibuat lokal.
+
+## Lisensi & sumber
+
+Seluruh kode, teks, dan ilustrasi placeholder dibuat untuk tugas ini. Tidak ada aset berbayar atau berlisensi terbatas. Asisten AI dipakai sebagai alat bantu scaffolding; setiap bagian kode dapat dijelaskan saat demo.
