@@ -229,12 +229,31 @@ h2 {
 }
 
 .eyebrow {
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   color: var(--accent);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.role-badge span {
+  font-size: 0.9rem;
 }
 
 .hero-title {

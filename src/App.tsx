@@ -181,11 +181,15 @@ function Hero({
     <section id="hero" className="section hero">
       <div className="hero-copy">
         <Reveal>
-          <p className="eyebrow">
-            Portofolio · {profile.role} di {profile.company}
+          <p className="eyebrow">Portofolio · Perjalanan Magang</p>
+        </Reveal>
+        <Reveal delay={60}>
+          <p className="role-badge">
+            <span aria-hidden="true">✦</span>
+            {profile.role} · {profile.company}
           </p>
         </Reveal>
-        <Reveal delay={80}>
+        <Reveal delay={120}>
           <h1 className="hero-title">
             <button
               type="button"
@@ -197,10 +201,10 @@ function Hero({
             </button>
           </h1>
         </Reveal>
-        <Reveal delay={160}>
+        <Reveal delay={200}>
           <p className="tagline">“{profile.tagline}”</p>
         </Reveal>
-        <Reveal delay={240}>
+        <Reveal delay={280}>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#timeline">
               Jelajahi peta
@@ -210,7 +214,7 @@ function Hero({
             </a>
           </div>
         </Reveal>
-        <Reveal delay={320}>
+        <Reveal delay={360}>
           <p className="hero-hint">{profile.location} · klik nama tiga kali</p>
         </Reveal>
       </div>
