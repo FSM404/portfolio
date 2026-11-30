@@ -309,18 +309,18 @@ function JourneyMap() {
         </p>
       </Reveal>
 
-      <ol className="journey-list">
-        {timeline.map((stop, index) => {
-          const isOpen = open === index;
-          const isVisited = visited.includes(index);
-          return (
-            <li
-              key={stop.week}
-              className={`stop ${isOpen ? "is-open" : ""} ${
-                isVisited ? "is-visited" : ""
-              }`}
-            >
-              <Reveal delay={(index % 3) * 60}>
+      <Reveal>
+        <ol className="journey-list">
+          {timeline.map((stop, index) => {
+            const isOpen = open === index;
+            const isVisited = visited.includes(index);
+            return (
+              <li
+                key={stop.week}
+                className={`stop ${isOpen ? "is-open" : ""} ${
+                  isVisited ? "is-visited" : ""
+                }`}
+              >
                 <button
                   type="button"
                   className="stop-button"
@@ -345,16 +345,20 @@ function JourneyMap() {
                   className="stop-panel"
                   hidden={!isOpen}
                 >
-                  <p>{stop.story}</p>
-                  <p className="lesson">
-                    <strong>Pelajaran:</strong> {stop.lesson}
-                  </p>
+                  {isOpen ? (
+                    <>
+                      <p>{stop.story}</p>
+                      <p className="lesson">
+                        <strong>Pelajaran:</strong> {stop.lesson}
+                      </p>
+                    </>
+                  ) : null}
                 </div>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ol>
+              </li>
+            );
+          })}
+        </ol>
+      </Reveal>
     </section>
   );
 }
