@@ -127,81 +127,179 @@ export const projects: Project[] = [
 
 export const timeline: TimelineStop[] = [
   {
-    week: "Minggu 1",
-    title: "Peta jalan pertama",
+    week: "Minggu 1 · 22–28 Jun",
+    title: "Orientasi, bukan langsung coding",
     story:
-      "Hari pertama lebih banyak membaca daripada menulis. Saya belajar struktur proyek, cara kerja branch, dan kenapa perubahan kecil pun perlu dicatat.",
-    lesson: "Bertanya lebih awal jauh lebih murah daripada menebak lama.",
+      "Hari-hari pertama PKL lebih banyak mengamati: struktur tim, alur kerja, dan seperti apa produk dipakai. Belum ada repo yang saya pegang, jadi fokus saya adalah memahami konteks sebelum ikut berubah.",
+    lesson: "Tahap awal bukan buang waktu; itu modal untuk bertanya lebih tepat.",
   },
   {
-    week: "Minggu 2",
-    title: "Berkenalan dengan data",
+    week: "Minggu 2 · 29 Jun–5 Jul",
+    title: "QC sebagai pintu masuk",
     story:
-      "Saya mulai menyentuh endpoint dan basis data. Konsep migrasi dan relasi awalnya terasa abstract, lalu pelan-pelan menjadi masuk akal ketika melihat datanya langsung.",
-    lesson: "Model data yang rapi menghemat banyak logika di kemudian hari.",
+      "Saya mulai membantu quality control dari sisi pengguna: membuka alur satu per satu, mencatat yang terasa janggal, dan memastikan temuan bisa dibaca orang lain.",
+    lesson: "Melihat produk dari luar melatih empati terhadap pengguna.",
   },
   {
-    week: "Minggu 3",
-    title: "Antre dan klaim",
+    week: "Minggu 3 · 6–12 Jul",
+    title: "Bug kecil, catatan besar",
     story:
-      "Tantangan pertama yang benar-benar membuat saya berpikir: bagaimana dua pengguna bisa mengambil satu pekerjaan yang sama tanpa bentrok.",
-    lesson: "Race condition tidak terlihat di demo, tapi selalu muncul di kondisi nyata.",
+      "Sebuah ketidaksesuaian tampilan kecil ternyata sering muncul di beberapa halaman. Saya belajar menuliskan langkah reproduksinya, bukan hanya mengatakan 'ini salah'.",
+    lesson: "Bug yang terdokumentasi lebih cepat diperbaiki daripada bug yang hanya diceritakan.",
   },
   {
-    week: "Minggu 4",
-    title: "Perpindahan yang tidak merusak",
+    week: "Minggu 4 · 13–19 Jul",
+    title: "Regression jadi rutinitas",
     story:
-      "Saya belajar memindahkan percakapan tanpa menghapus jejaknya. Audit trail ternyata bukan sekadar log, melainkan janji bahwa proses bisa dipertanggungjawabkan.",
-    lesson: "Perubahan yang aman lebih penting daripada perubahan yang cepat.",
+      "Setiap kali ada perubahan kecil, saya mengulang alur utama yang sudah pernah saya cek. Awalnya terasa berulang, lalu saya sadar ini cara murah menjaga kepercayaan.",
+    lesson: "Pengujian ulang jauh lebih murah daripada kejutan saat demo.",
   },
   {
-    week: "Minggu 5",
-    title: "Layar yang hidup",
+    week: "Minggu 5 · 20–26 Jul",
+    title: "Dokumentasi visual",
     story:
-      "Dashboard dan pembaruan waktu nyata masuk. Melihat data berubah tanpa refresh memberi saya gambaran bagaimana backend dan frontend benar-benar saling bicara.",
-    lesson: "Realtime yang baik terasa tenang, bukan ribut.",
+      "Tangkapan layar dan catatan singkat mulai saya kumpulkan. Ternyata temuan yang disertai bukti visual jauh lebih mudah dipahami daripada paragraf panjang.",
+    lesson: "Bukti visual sering berbicara lebih cepat daripada penjelasan.",
   },
   {
-    week: "Minggu 6",
-    title: "Belajar menguji",
+    week: "Minggu 6 · 27 Jul–2 Agu",
+    title: "Ingin ikut membangun",
     story:
-      "Playwright masuk ke rutinitas. Awalnya saya hanya ingin test lolos; kemudian saya sadar nilai utamanya adalah membuat perubahan berikutnya tidak menakutkan.",
-    lesson: "Test bukan beban, melainkan catatan perilaku yang dijaga.",
+      "Dari QC, rasa penasaran saya bergeser: bukan hanya menemukan masalah, tapi juga memahami bagaimana masalah itu diperbaiki. Saya mulai belajar struktur kode dan Git secara perlahan.",
+    lesson: "Rasa penasaran yang punya arah berubah jadi energi belajar.",
   },
   {
-    week: "Minggu 7",
-    title: "Dokumentasi yang bisa dilihat",
+    week: "Minggu 7 · 3–9 Agu",
+    title: "Menunggu pintu repo terbuka",
     story:
-      "Saya menambahkan tangkapan layar dan rekaman singkat. Ternyata menjelaskan hasil lewat gambar sering lebih cepat daripada panjang-panjang menjelaskan.",
-    lesson: "Artefak visual membantu orang lain memahami tanpa menjalankan kode.",
+      "Peran QC masih saya jalani, tetapi saya sudah menyiapkan diri untuk masuk ke project yang lebih besar. Saat kesempatan fullstack datang, saya tidak mulai dari nol.",
+    lesson: "Kesiapan sebelum kesempatan datang sering menentukan cepat lambatnya kita bergerak.",
   },
   {
-    week: "Minggu 8",
-    title: "Dua arah",
+    week: "Minggu 8 · 10–16 Agu",
+    title: "Dari laporan ke repo",
     story:
-      "Integrasi pengiriman pesan membuat saya berhadapan dengan status, kegagalan, dan batas kepercayaan. Saya belajar memisahkan apa yang boleh terlihat dari apa yang harus disimpan rapat.",
-    lesson: "Kredensial dan data sensitif tidak pernah boleh menyelinap ke antarmuka.",
+      "Akhirnya saya masuk ke project fullstack. Commit pertama di repo hanya README, lalu disusul antarmuka, perbaikan error strict TypeScript, CI, dan penyelarasan dengan kontrak backend.",
+    lesson: "Repo yang masih kosong bukan masalah; yang penting arah dan kontraknya jelas.",
   },
   {
-    week: "Minggu 9",
-    title: "Banyak penerima",
+    week: "Minggu 9 · 17–23 Agu",
+    title: "Frontend dan backend mulai bicara",
     story:
-      "Fitur kirim massal dan media datang bersamaan. Saya belajar memecah antarmuka menjadi tab dan helper bersama supaya aturan tidak ditulis ulang di banyak tempat.",
-    lesson: "Struktur yang rapi membuat fitur baru terasa lebih ringan.",
+      "Fokus minggu ini adalah sinkronisasi dua sisi: aturan, monitoring, status, dan penghapusan data yang tidak lagi dipakai. Saya juga belajar bahwa apa yang terlihat di layar belum tentu sumber aslinya.",
+    lesson: "Kontrak yang sinkron menghemat debat panjang antar tim.",
   },
   {
-    week: "Minggu 10",
-    title: "Grup bukan sekadar angka",
+    week: "Minggu 10 · 24–30 Agu",
+    title: "Audit dan perapian",
     story:
-      "Bagian paling menarik: mendukung pengiriman ke grup. Satu grup harus menerima satu pesan, bukan pecahan per anggota. Saya menguji langsung di lingkungan lokal sebelum hasilnya saya anggap selesai.",
-    lesson: "Uji nyata lokal sering menemukan hal yang test unit tidak melihat.",
+      "Ada perapian besar: tema visual baru, audit menyeluruh, dan penghapusan berkas mati. Saya belajar bahwa menghapus kode yang tidak terpakai juga bagian dari perbaikan.",
+    lesson: "Kode mati yang dibiarkan lama-lama jadi beban.",
   },
   {
-    week: "Minggu 11",
-    title: "Menceritakan kembali",
+    week: "Minggu 11 · 31 Agu–6 Sep",
+    title: "Ritme September mulai padat",
     story:
-      "Saya menyusun portofolio ini: memilih mana yang boleh diceritakan, mana yang harus disamarkan, dan bagaimana perjalanan ini terasa seperti sebuah peta, bukan daftar tugas.",
-    lesson: "Refleksi membuat pengalaman jadi lebih mudah dibawa ke langkah berikutnya.",
+      "September datang dengan ritme yang jauh lebih cepat. Navigasi, ikon, dan alur utama terus disempurnakan supaya perubahan kecil tidak merusak konsistensi.",
+    lesson: "Konsistensi kecil membuat fitur besar terasa lebih ringan.",
+  },
+  {
+    week: "Minggu 12 · 7–13 Sep",
+    title: "Dokumentasi API jadi kebutuhan",
+    story:
+      "Halaman dokumentasi API dan panel status mulai dibangun. Saya menyadari dokumentasi bukan lampiran di akhir, melainkan bagian dari produk yang dipakai orang lain.",
+    lesson: "Kalau orang lain bisa mencoba sendiri, dokumentasi baru benar-benar berguna.",
+  },
+  {
+    week: "Minggu 13 · 14–20 Sep",
+    title: "Kirim massal mulai nyata",
+    story:
+      "Alur kirim massal dan media batch mulai tersambung. Ada antrian, estimasi jeda, dan status yang jujur—tidak sekadar indikator berjalan tanpa akhir.",
+    lesson: "Status yang jelas lebih penting daripada janji kecepatan.",
+  },
+  {
+    week: "Minggu 14 · 21–27 Sep",
+    title: "Kontrol room dan grup",
+    story:
+      "Penerima grup mulai dikenali sebagai tujuan yang berbeda dari nomor perorangan. Saya juga belajar bahwa satu grup harus menerima satu pesan, bukan pecahan per anggota.",
+    lesson: "Grup bukan sekadar 'banyak penerima'; aturannya berbeda.",
+  },
+  {
+    week: "Minggu 15 · 28 Sep–4 Okt",
+    title: "Dari gateway ke konsol",
+    story:
+      "Repo berubah peran menjadi sebuah konsol operasional. Navigasi penuh dipulihkan dan pesan error diterjemahkan supaya lebih mudah dipahami pengguna.",
+    lesson: "Perubahan nama produk ikut mengubah cara kita memosisikan fitur.",
+  },
+  {
+    week: "Minggu 16 · 5–11 Okt",
+    title: "Keamanan dan peran",
+    story:
+      "Ada Audit pass: tidak ada rahasia yang boleh muncul di notifikasi, hak akses diperjelas, dan kunci tidak boleh tersebar sembarangan. Saya makin disiplin soal batas data.",
+    lesson: "Keamanan lebih mudah dijaga sejak awal daripada ditambahkan belakangan.",
+  },
+  {
+    week: "Minggu 17 · 12–18 Okt",
+    title: "Operator, tenant, dan batas tanggung jawab",
+    story:
+      "Saya membantu memisahkan tampilan operator dan tenant. Diskusi FE–BE tentang batas tanggung jawab ternyata sama pentingnya dengan menulis komponen.",
+    lesson: "Batas yang ditulis lebih awal mencegah asumsi yang menyesatkan.",
+  },
+  {
+    week: "Minggu 18 · 19–25 Okt",
+    title: "Pengujian dan kontrak yang stabil",
+    story:
+      "Pengujian akhir-ke-akhir dan pengecekan dokumentasi jadi rutinitas. Beberapa test gagal bukan karena fiturnya salah, tapi karena lingkungannya berubah.",
+    lesson: "Test yang stabil adalah investasi, bukan sekadar tambahan kerja.",
+  },
+  {
+    week: "Minggu 19 · 26 Okt–1 Nov",
+    title: "Build produksi dan kenyataannya",
+    story:
+      "Panel gateway diperkaya, tetapi yang paling mengesankan adalah saat build produksi bisa diuji lokal. Dev dan produksi ternyata punya realita yang berbeda.",
+    lesson: "Selalu uji hasil build, jangan only percaya pada dev server.",
+  },
+  {
+    week: "Minggu 20 · 2–8 Nov",
+    title: "Request kirim yang sabar",
+    story:
+      "Batas waktu request kirim disesuaikan dengan batas di backend. Saya belajar bahwa timeout yang jujur jauh lebih baik daripada pengguna menunggu tanpa kejelasan.",
+    lesson: "Menunggu dengan jelas masih terasa profesional.",
+  },
+  {
+    week: "Minggu 21 · 9–15 Nov",
+    title: "Peran, pemulihan, dan refactor 3-zona",
+    story:
+      "Alur pemulihan akun dan pembagian peran diperbaiki, lalu struktur besar direfactor supaya aturan tidak ditulis ulang di banyak tempat. Diagram alur juga ikut diperbarui.",
+    lesson: "Refactor yang rapi membuat fitur berikutnya lebih murah.",
+  },
+  {
+    week: "Minggu 22 · 16–22 Nov",
+    title: "Engine per nomor",
+    story:
+      "Setiap nomor bisa memilih engine WhatsApp yang berbeda. Ditambah dukungan pesan suara dan penyesuaian kontrak grup, minggu ini banyak soal perilaku yang tidak seragam.",
+    lesson: "Dua engine berarti dua perilaku; kontrak yang jelas menyelamatkan.",
+  },
+  {
+    week: "Minggu 23 · 23–29 Nov",
+    title: "Inbox dari ujung ke ujung",
+    story:
+      "Aplikasi inbox dibangun ulang: penerima webhook bertanda tangan, dedupe, identitas nomor, pengiriman balasan lewat gateway, klien Android, pengujian E2E, screenshot, dan rekaman alur.",
+    lesson: "Integrasi baru terasa nyata saat pesan benar-benar balik-balik.",
+  },
+  {
+    week: "Minggu 24 · 30 Nov–6 Des",
+    title: "Sedang berjalan",
+    story:
+      "Fase akhir: merapikan dokumentasi, memastikan portofolio ini tetap akurat, dan menunggu penutupan PKL. Minggu ini belum saya tulis sebagai pencapaian selesai karena waktunya masih berjalan.",
+    lesson: "Menceritakan ulang adalah bagian dari menyelesaikan.",
+  },
+  {
+    week: "22 Des 2026",
+    title: "Penutupan PKL (rencana)",
+    story:
+      "Titik akhir yang direncanakan: serah terima, refleksi, dan portofolio yang sudah live lebih dulu. Saya sengaja menandainya sebagai rencana, bukan cerita yang sudah terjadi.",
+    lesson: "Rencana yang jujur lebih baik daripada cerita yang dipaksakan.",
   },
 ];
 
