@@ -32,7 +32,7 @@ export const profile = {
   tagline:
     "Terus berusaha dan menyerahkan hasil akhir kepada Yang Maha Kuasa.",
   location: "Indonesia",
-  photo: "photo-hd.webp", // Versi 2× dari public/photo.jpg; asli tetap disimpan
+  photo: "photo-960.webp", // Hero memakai varian responsif; asli tetap disimpan
   about: [
     "Awalnya saya hanya penasaran kenapa sebuah tombol bisa bereaksi ketika diklik. Rasa penasaran itu berubah menjadi ketertarikan yang lebih besar: dengan beberapa baris logika, kita bisa membuat hal-hal yang sebelumnya hanya ada di kepala.",
     "Saya termasuk orang yang suka mengeksplorasi hal baru, kadang random, selama itu menyenangkan, tidak menyusahkan orang lain, dan tetap bermanfaat di dunia maupun di akhirat. Prinsip sederhana itu yang saya bawa ketika memutuskan mendalami dunia programming.",

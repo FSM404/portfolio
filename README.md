@@ -18,9 +18,15 @@ npm run preview
 
 ## Menambahkan foto
 
-Foto diri asli ada di `public/photo.jpg`. Versi tampilan hero memakai `public/photo-hd.webp` (upscale 2× jadi 2400×3200, sharpen ringan, WebP ~257 KB) supaya tetap tajam di layar besar tanpa file berat.
+Foto diri asli ada di `public/photo.jpg` (sudah dibersihkan dari metadata). Hero memakai varian responsif:
 
-Jika kedua file itu hilang, tampilan akan jatuh ke `public/photo-placeholder.svg` sebagai cadangan.
+- `public/photo-480.webp` (~28 KB) untuk ponsel
+- `public/photo-960.webp` (~77 KB) untuk layar besar
+- `public/photo-hd.webp` (~257 KB, 2400×3200) hanya sebagai kandidat densitas tertinggi
+
+`srcSet` memilih ukuran yang sesuai, jadi browser tidak perlu mendekode gambar 2400×3200 pada layar normal.
+
+Jika varian foto hilang, tampilan jatuh ke `public/photo-placeholder.svg` sebagai cadangan.
 
 Pastikan latar foto tidak memperlihatkan monitor, dokumen, papan tulis, atau informasi sensitif orang lain.
 

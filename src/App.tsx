@@ -173,6 +173,7 @@ function Hero({
     const image = event.currentTarget;
     if (image.dataset.fallback) return;
     image.dataset.fallback = "true";
+    image.removeAttribute("srcset");
     image.src = asset("photo-placeholder.svg");
   };
 
@@ -216,10 +217,14 @@ function Hero({
         <div className="photo-frame">
           <img
             src={photoSrc}
+            srcSet={`${asset("photo-480.webp")} 480w, ${asset("photo-960.webp")} 960w, ${asset("photo-hd.webp")} 2400w`}
+            sizes="(max-width: 900px) 320px, 380px"
             alt={`Foto ${profile.name}`}
             onError={handlePhotoError}
-            width="640"
-            height="800"
+            width="960"
+            height="1200"
+            fetchPriority="high"
+            decoding="async"
           />
           <span className="photo-pin" aria-hidden="true">
             📍
