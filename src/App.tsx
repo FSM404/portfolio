@@ -544,7 +544,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <p>
-        Dibangun sendiri dengan React + Vite + TypeScript · {profile.name}
+        Dibangun dengan bantuan AI · React + Vite + TypeScript · {profile.name}
       </p>
       <a href="#hero">Kembali ke peta awal ↑</a>
     </footer>
