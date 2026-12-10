@@ -289,10 +289,17 @@ export const timeline: TimelineStop[] = [
   },
   {
     week: "Minggu 24 · 30 Nov–6 Des",
+    title: "Merapikan dokumentasi menjelang akhir",
+    story:
+      "Fase akhir: merapikan dokumentasi dan memastikan portofolio ini tetap akurat. Tidak ada fitur besar di pekan ini—justru pekerjaan kecil seperti merapikan catatan yang paling banyak menyita waktu.",
+    lesson: "Menceritakan ulang adalah bagian dari menyelesaikan.",
+  },
+  {
+    week: "Minggu 25 · 7–13 Des",
     title: "Sedang berjalan",
     story:
-      "Fase akhir: merapikan dokumentasi, memastikan portofolio ini tetap akurat, dan menunggu penutupan PKL. Minggu ini belum saya tulis sebagai pencapaian selesai karena waktunya masih berjalan.",
-    lesson: "Menceritakan ulang adalah bagian dari menyelesaikan.",
+      "Pekan terakhir sebelum penutupan PKL pada 22 Desember. Yang saya kerjakan sekarang lebih banyak soal kerapian: memeriksa ulang catatan, menyiapkan bahan serah terima, dan memastikan apa yang tertulis di sini sesuai dengan yang benar-benar terjadi.",
+    lesson: "Menutup pekerjaan dengan rapi sama pentingnya dengan memulainya.",
   },
   {
     week: "22 Des 2026",
