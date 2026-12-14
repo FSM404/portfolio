@@ -59,9 +59,23 @@ Bagian kontak masih memuat placeholder LinkedIn karena URL profil belum tersedia
 3. Di **Settings → Pages**, pilih **GitHub Actions** sebagai source.
 4. Workflow `.github/workflows/deploy.yml` akan build dan publish otomatis.
 
-Alamat akhir: `https://FSM404.github.io/portfolio/`
+Alamat akhir: `https://fsm404.github.io/portfolio/`
 
 `vite.config.ts` sudah memakai `base: "/portfolio/"`, jadi aset tidak rusak saat diakses dari path project.
+
+## Agar ditemukan Google (SEO)
+
+Halaman sudah menyertakan judul dan deskripsi yang jelas, `canonical`, meta `robots`, Open Graph + Twitter Card, gambar bagikan 1200×630, favicon, serta data terstruktur JSON-LD (`Person`, `WebSite`, `ProfilePage`). `public/robots.txt` mengizinkan crawler dan `public/sitemap.xml` berisi satu URL utama.
+
+Setelah deploy:
+
+1. Buka [Google Search Console](https://search.google.com/search-console) → **Add property** → **URL prefix** → `https://fsm404.github.io/portfolio/`.
+2. Verifikasi kepemilikan dengan meta tag atau file HTML. Untuk file, taruh di `public/` lalu push ulang.
+3. Buka menu **Sitemaps**, submit `https://fsm404.github.io/portfolio/sitemap.xml`.
+4. Gunakan **URL Inspection** → **Request indexing** untuk halaman utama.
+5. Cek dengan pencarian `site:fsm404.github.io/portfolio`. Pengindeksan bisa memakan beberapa hari.
+
+Kalau nanti pindah ke domain sendiri, ganti semua URL `https://fsm404.github.io/portfolio/` di `index.html`, `public/sitemap.xml`, dan `public/robots.txt`, lalu submit ulang sitemap.
 
 ## Aksesibilitas & performa
 
@@ -73,7 +87,7 @@ Alamat akhir: `https://FSM404.github.io/portfolio/`
 - Progres titik timeline yang sudah dibuka disimpan di `localStorage`, jadi tidak hilang saat halaman dimuat ulang.
 - Tombol kembali ke atas muncul otomatis setelah menggulir cukup jauh.
 - Ikon memakai SVG inline lokal (bukan emoji), sehingga warna mengikuti tema dan tidak ada library ikon pihak ketiga.
-- Tidak ada font, gambar, atau library UI pihak ketiga; seluruh aset dibuat lokal.
+- Tidak ada font atau library UI pihak ketiga; selain logo BeOne, seluruh aset dibuat lokal.
 
 ## Lisensi & sumber
 
