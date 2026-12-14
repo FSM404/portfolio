@@ -477,12 +477,10 @@ function Hero({
         <div className="photo-frame">
           <img
             src={photoSrc}
-            srcSet={`${asset("photo-480.webp")} 480w, ${asset("photo-960.webp")} 960w, ${asset("photo-hd.webp")} 2400w`}
-            sizes="(max-width: 900px) 320px, 380px"
             alt={`Foto ${profile.name}`}
             onError={handlePhotoError}
-            width="960"
-            height="1200"
+            width="576"
+            height="1024"
             fetchPriority="high"
             decoding="async"
           />
