@@ -137,10 +137,11 @@ export const timeline: TimelineStop[] = [
   },
   {
     week: "Minggu 2 · 29 Jun–5 Jul",
-    title: "QC sebagai pintu masuk",
+    title: "Dari data dummy ke Playwright",
     story:
-      "Saya mulai membantu quality control dari sisi pengguna: membuka alur satu per satu, mencatat yang terasa janggal, dan memastikan temuan bisa dibaca orang lain.",
-    lesson: "Melihat produk dari luar melatih empati terhadap pengguna.",
+      "Hari pertama minggu kedua saya mendapat tugas menginput data dummy di project Bisnisku. Setelah itu, sampai Jumat saya diminta mempelajari Playwright dan memakainya untuk menguji project yang sama. Prosesnya cukup menyenangkan, dan saya menulis script pengujian secara manual—membuka alur satu per satu, mencari selector, lalu memastikan hasilnya sesuai.",
+    lesson:
+      "Menulis test secara manual membuat saya benar-benar memahami alurnya, bukan sekadar menjalankannya.",
   },
   {
     week: "Minggu 3 · 6–12 Jul",
