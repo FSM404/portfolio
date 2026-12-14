@@ -30,6 +30,7 @@ export const profile = {
   name: "Fauzan Sammy Mochtar",
   initials: "FSM",
   company: "BeOne Optima Solusi",
+  companyUrl: "https://beonesolution.com",
   role: "Intern Fullstack",
   tagline:
     "Terus berusaha dan menyerahkan hasil akhir kepada Yang Maha Kuasa.",

@@ -7,7 +7,23 @@
       name="description"
       content="Portofolio perjalanan magang Fauzan Sammy Mochtar, Intern Fullstack di BeOne Optima Solusi: dari logika pemrograman menuju integrasi frontend, backend, pengujian kualitas, dan pengembangan berbantuan AI."
     />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#ba0001" />
+    <script>
+      // Terapkan tema sebelum render supaya tidak berkedip (FOUC).
+      (function () {
+        try {
+          var theme = localStorage.getItem("fauzan-portfolio-theme");
+          if (theme !== "light" && theme !== "dark") {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          /* localStorage bisa diblokir; biarkan tema default. */
+        }
+      })();
+    </script>
     <title>Fauzan Sammy Mochtar — Perjalanan Magang</title>
   </head>
   <body>

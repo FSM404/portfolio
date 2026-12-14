@@ -30,6 +30,15 @@ Jika varian foto hilang, tampilan jatuh ke `public/photo-placeholder.svg` sebaga
 
 Pastikan latar foto tidak memperlihatkan monitor, dokumen, papan tulis, atau informasi sensitif orang lain.
 
+## Logo & warna brand
+
+Logo BeOne Optima Solusi ada di `public/`:
+
+- `beone-logo-dark.png` dan `beone-logo-white.png` — wordmark resmi untuk latar terang/gelap (berganti otomatis mengikuti tema).
+- `beone-mark.png` — ikon berlian dipakai di badge peran pada hero.
+
+Warna situs mengikuti palet brand yang dipakai di beonesolution.com: merah `#BA0001` sebagai aksen, abu `#596164` untuk teks sekunder, dan `#111518` untuk teks/latar gelap. Logo dan nama BeOne Optima Solusi adalah merek dagang perusahaan dan dipakai di sini untuk menandai tempat magang.
+
 ## Mengubah konten
 
 Semua teks ada di `src/data.ts`:
@@ -58,9 +67,13 @@ Alamat akhir: `https://FSM404.github.io/portfolio/`
 
 - Navigasi keyboard: skip link, focus ring, dan semua titik timeline adalah tombol.
 - Teks alternatif ada pada gambar.
-- Mode terang/gelap mengikuti preferensi sistem dan bisa diubah manual.
+- Mode terang/gelap mengikuti preferensi sistem dan bisa diubah manual. Tema diterapkan sebelum render supaya tidak berkedip.
 - Animasi mengikuti `prefers-reduced-motion`.
-- Tidak ada font, ikon, gambar, atau library UI pihak ketiga; semua aset dibuat lokal.
+- Navigasi menandai bagian yang sedang aktif (`aria-current`) dan menampilkan progress baca di bawah header.
+- Progres titik timeline yang sudah dibuka disimpan di `localStorage`, jadi tidak hilang saat halaman dimuat ulang.
+- Tombol kembali ke atas muncul otomatis setelah menggulir cukup jauh.
+- Ikon memakai SVG inline lokal (bukan emoji), sehingga warna mengikuti tema dan tidak ada library ikon pihak ketiga.
+- Tidak ada font, gambar, atau library UI pihak ketiga; seluruh aset dibuat lokal.
 
 ## Lisensi & sumber
 
