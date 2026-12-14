@@ -145,10 +145,11 @@ export const timeline: TimelineStop[] = [
   },
   {
     week: "Minggu 3 · 6–10 Jul",
-    title: "Bug kecil, catatan besar",
+    title: "Lebih cepat, tapi lebih flaky",
     story:
-      "Sebuah ketidaksesuaian tampilan kecil ternyata sering muncul di beberapa halaman. Saya belajar menuliskan langkah reproduksinya, bukan hanya mengatakan 'ini salah'.",
-    lesson: "Bug yang terdokumentasi lebih cepat diperbaiki daripada bug yang hanya diceritakan.",
+      "Minggu ketiga masih soal automation testing. Saya melanjutkan pengujian project Bisnisku dan mulai menyusun laporan hasilnya dalam format Excel. Saat skrip buatan sendiri dijalankan, prosesnya terasa lambat, jadi saya memakai bantuan AI Google untuk mempercepatnya. Hasilnya memang lebih cepat, tetapi skrip jadi lebih flaky daripada versi manual—akhirnya saya harus merevisi ulang supaya stabil.",
+    lesson:
+      "Kecepatan yang mengorbankan kestabilan hanya memindahkan pekerjaan; test yang flaky lebih merepotkan daripada test yang lambat.",
   },
   {
     week: "Minggu 4 · 13–17 Jul",
