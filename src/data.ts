@@ -153,30 +153,31 @@ export const timeline: TimelineStop[] = [
   },
   {
     week: "Minggu 4 · 13–17 Jul",
-    title: "Regression jadi rutinitas",
+    title: "Pertukaran tugas dan bug invoice Bisnisku",
     story:
-      "Setiap kali ada perubahan kecil, saya mengulang alur utama yang sudah pernah saya cek. Awalnya terasa berulang, lalu saya sadar ini cara murah menjaga kepercayaan.",
-    lesson: "Pengujian ulang jauh lebih murah daripada kejutan saat demo.",
+      "Di minggu ini sempat ada pertukaran tugas yang kurang jelas antara saya dan teman saya oleh mentor. Setelah pembagiannya dipastikan kembali, saya akhirnya diberi tugas memperbaiki bug di project Bisnisku, di mana tampilan edit invoice berbeda dengan hasil preview invoice-nya. Pada hari Jumat saya hanya masuk setengah hari karena harus daftar ulang di sekolah.",
+    lesson:
+      "Kejelasan pembagian tugas sejak awal sama pentingnya dengan pengerjaan teknis, terutama saat harus langsung mengejar bug.",
   },
   {
     week: "Minggu 5 · 20–24 Jul",
-    title: "Dokumentasi visual",
+    title: "Menuntaskan bug invoice",
     story:
-      "Tangkapan layar dan catatan singkat mulai saya kumpulkan. Ternyata temuan yang disertai bukti visual jauh lebih mudah dipahami daripada paragraf panjang.",
-    lesson: "Bukti visual sering berbicara lebih cepat daripada penjelasan.",
+      "Di minggu kelima saya masih berusaha memperbaiki fitur tersebut selama satu minggu penuh, dan itu cukup sulit karena saya masih baru serta asing dengan library yang dipakai. Materi dari sekolah dan tempat magang ini pun terasa sangat jauh berbeda. Saya juga memakai Devin, AI yang tertanam di IDE, dan karena masih asing dengan alat itu, penggunaannya jadi tantangan tersendiri. Alih-alih mencatat dan semacamnya, saya lebih memilih brainstorming bersama Devin untuk memahami masalahnya.",
+    lesson: "Berdiskusi aktif dengan alat bantu lebih membantu saya memahami masalah daripada sekadar mencatat.",
   },
   {
     week: "Minggu 6 · 27–31 Jul",
-    title: "Ingin ikut membangun",
+    title: "Ganti tugas: load test dengan JMeter",
     story:
-      "Dari QC, rasa penasaran saya bergeser: bukan hanya menemukan masalah, tapi juga memahami bagaimana masalah itu diperbaiki. Saya mulai belajar struktur kode dan Git secara perlahan.",
+      "Di minggu keenam saya masih mengerjakan hal yang sama seperti minggu sebelumnya, kali ini saya selingi dengan manual testing. Pada akhirnya tugas saya diganti meskipun belum selesai; tugas baru saya adalah mempelajari dan memakai JMeter untuk load test Bisnisku lagi. Di sela itu saya tetap belajar struktur kode dan Git secara perlahan. Pada hari Jumat semua WFH karena kantor mau pindah.",
     lesson: "Rasa penasaran yang punya arah berubah jadi energi belajar.",
   },
   {
     week: "Minggu 7 · 3–7 Agu",
-    title: "Menunggu pintu repo terbuka",
+    title: "TOEIC dan dasar-dasar HTTP",
     story:
-      "Peran QC masih saya jalani, tetapi saya sudah menyiapkan diri untuk masuk ke project yang lebih besar. Saat kesempatan fullstack datang, saya tidak mulai dari nol.",
+      "Di minggu ketujuh, hari Senin saya masuk sebentar lalu izin untuk mengikuti TOEIC karena saya terpilih. Hari berikutnya saya melanjutkan pembuatan skrip dan sebagainya. Pada masa inilah saya banyak belajar mengenai HTTP method seperti GET, POST, dan lain sebagainya, juga body JSON pada request dan response, serta pembuatan variabel untuk menyimpan cookie dan sebagainya.",
     lesson: "Kesiapan sebelum kesempatan datang sering menentukan cepat lambatnya kita bergerak.",
   },
   {
