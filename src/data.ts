@@ -131,8 +131,9 @@ export const timeline: TimelineStop[] = [
     week: "Minggu 1 · 22–28 Jun",
     title: "Orientasi, bukan langsung coding",
     story:
-      "Hari-hari pertama PKL lebih banyak mengamati: struktur tim, alur kerja, dan seperti apa produk dipakai. Belum ada repo yang saya pegang, jadi fokus saya adalah memahami konteks sebelum ikut berubah.",
-    lesson: "Tahap awal bukan buang waktu; itu modal untuk bertanya lebih tepat.",
+      "Hari pertama saya dan teman saya diajak HRGA berkeliling kantor, berkenalan dengan orang-orang, lalu diperkenalkan dengan sejarah dan struktur perusahaan. Di hari yang sama kami dipertemukan dengan leader kami, Irfan Nadhir Seta, dan diperkenalkan dengan Devin—AI coding agent yang tokennya disediakan perusahaan untuk pekerjaan kami. Awalnya kami diberi akses lewat RDP, tetapi karena ada kendala akhirnya kami kembali bekerja secara lokal. Tugas pertama kami adalah menyiapkan environment dengan bantuan Devin: rencana awal memakai Podman, lalu berganti ke Docker CLI di WSL2.",
+    lesson:
+      "Mengenal orang dan konteks lebih dulu membuat langkah teknis berikutnya lebih terarah.",
   },
   {
     week: "Minggu 2 · 29 Jun–5 Jul",
