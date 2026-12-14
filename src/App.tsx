@@ -17,9 +17,6 @@ import {
 
 // === [1] KONFIGURASI, KONSTANTA & VARIABEL DASAR (EDIT DI SINI SAJA) ===
 const THEME_KEY = "fauzan-portfolio-theme";
-const VISITED_KEY = "fauzan-portfolio-visited";
-const EGG_CLICKS = 3;
-const EGG_MESSAGE = "Nama bagus, jalan masih panjang. Terus jelajah!";
 const NAV_ITEMS = [
   { id: "hero", label: "Mulai" },
   { id: "about", label: "Tentang" },
@@ -36,17 +33,18 @@ const pad = (value: number): string => String(value).padStart(2, "0");
 
 type StrokeIcon =
   | "compass"
-  | "map-pin"
   | "mail"
+  | "copy"
   | "phone"
   | "sun"
   | "moon"
   | "arrow-up"
   | "arrow-up-right"
-  | "arrow-right"
   | "lightbulb"
   | "check"
-  | "chevron-down";
+  | "chevron-down"
+  | "search"
+  | "x";
 
 type IconName = StrokeIcon | "github" | "linkedin";
 
@@ -57,16 +55,16 @@ const ICON_PATHS: Record<StrokeIcon, ReactNode> = {
       <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
     </>
   ),
-  "map-pin": (
-    <>
-      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-      <circle cx="12" cy="10" r="3" />
-    </>
-  ),
   mail: (
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />
       <path d="m22 7-10 5L2 7" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="9" y="9" width="13" height="13" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
     </>
   ),
   phone: (
@@ -91,12 +89,6 @@ const ICON_PATHS: Record<StrokeIcon, ReactNode> = {
       <path d="M7 7h10v10" />
     </>
   ),
-  "arrow-right": (
-    <>
-      <path d="M5 12h14" />
-      <path d="m12 5 7 7-7 7" />
-    </>
-  ),
   lightbulb: (
     <>
       <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5" />
@@ -106,6 +98,18 @@ const ICON_PATHS: Record<StrokeIcon, ReactNode> = {
   ),
   check: <path d="M20 6 9 17l-5-5" />,
   "chevron-down": <path d="m6 9 6 6 6-6" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </>
+  ),
+  x: (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  ),
 };
 
 function Icon({
@@ -387,20 +391,13 @@ function Nav({
   );
 }
 
-function Hero({
-  onNameClick,
-  showEgg,
-}: {
-  onNameClick: () => void;
-  showEgg: boolean;
-}) {
+function Hero() {
   const photoSrc = asset(profile.photo);
 
   const handlePhotoError = (event: SyntheticEvent<HTMLImageElement, Event>) => {
     const image = event.currentTarget;
     if (image.dataset.fallback) return;
     image.dataset.fallback = "true";
-    image.removeAttribute("srcset");
     image.src = asset("photo-placeholder.svg");
   };
 
@@ -421,36 +418,30 @@ function Hero({
                 decoding="async"
               />
             </span>
-            {profile.role} · {profile.company}
+            {profile.role}
           </p>
         </Reveal>
         <Reveal delay={120}>
-          <h1 className="hero-title">
-            <button
-              type="button"
-              className="name-button"
-              onClick={onNameClick}
-              title="Ada kejutan kecil di sini"
-            >
-              {profile.name}
-            </button>
-          </h1>
+          <h1 className="hero-title">{profile.name}</h1>
         </Reveal>
         <Reveal delay={200}>
           <p className="tagline">“{profile.tagline}”</p>
         </Reveal>
         <Reveal delay={280}>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#timeline">
+            <a className="btn btn-primary" href="#projects">
+              Lihat proyek
+            </a>
+            <a className="btn btn-ghost" href="#timeline">
               Jelajahi peta
             </a>
-            <a className="btn btn-ghost" href="#projects">
-              Lihat proyek
+            <a className="btn btn-ghost" href="#contact">
+              Kontak
             </a>
           </div>
         </Reveal>
         <Reveal delay={360}>
-          <p className="hero-hint">{profile.location} · klik nama tiga kali</p>
+          <p className="hero-meta">{profile.location} · PKL Jun–Des 2026</p>
         </Reveal>
         <Reveal delay={420}>
           <div className="company-strip">
@@ -484,26 +475,22 @@ function Hero({
             fetchPriority="high"
             decoding="async"
           />
-          <span className="photo-pin" aria-hidden="true">
-            <Icon name="map-pin" size={18} />
-          </span>
-          <span className="photo-stamp" aria-hidden="true">
-            FSM · 2026
-          </span>
         </div>
-        <p className="photo-caption">
-          Titik awal
-          <Icon name="arrow-right" size={14} />
-          titik sekarang
-        </p>
+        <dl className="hero-stats" aria-label="Ringkasan magang">
+          <div>
+            <dt>Durasi</dt>
+            <dd>6 bulan</dd>
+          </div>
+          <div>
+            <dt>Catatan</dt>
+            <dd>{timeline.length} titik</dd>
+          </div>
+          <div>
+            <dt>Proyek</dt>
+            <dd>{projects.length} utama</dd>
+          </div>
+        </dl>
       </Reveal>
-
-      {showEgg ? (
-        <p className="easter-egg" role="status">
-          <Icon name="compass" size={18} />
-          <span>{EGG_MESSAGE}</span>
-        </p>
-      ) : null}
     </section>
   );
 }
@@ -539,42 +526,48 @@ function About() {
   );
 }
 
-function useVisitedStops() {
-  const [visited, setVisited] = useState<number[]>(() => {
-    try {
-      const raw = localStorage.getItem(VISITED_KEY);
-      const parsed: unknown = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed)
-        ? parsed.filter(
-            (value): value is number =>
-              Number.isInteger(value) && value >= 0 && value < timeline.length,
-          )
-        : [];
-    } catch {
-      return [];
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(VISITED_KEY, JSON.stringify(visited));
-    } catch {
-      // Penyimpanan bisa diblokir (mode privat); progres tetap jalan di memori.
-    }
-  }, [visited]);
-
-  return [visited, setVisited] as const;
-}
-
 function JourneyMap() {
-  const [open, setOpen] = useState<number | null>(0);
-  const [visited, setVisited] = useVisitedStops();
+  const [openIndices, setOpenIndices] = useState<number[]>([0]);
+  const [query, setQuery] = useState("");
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredStops = timeline
+    .map((stop, index) => ({ stop, index }))
+    .filter(({ stop }) => {
+      if (!normalizedQuery) return true;
+      return (
+        stop.week.toLowerCase().includes(normalizedQuery) ||
+        stop.title.toLowerCase().includes(normalizedQuery) ||
+        stop.story.toLowerCase().includes(normalizedQuery) ||
+        stop.lesson.toLowerCase().includes(normalizedQuery)
+      );
+    });
+
+  const allFilteredOpen =
+    filteredStops.length > 0 &&
+    filteredStops.every(({ index }) => openIndices.includes(index));
 
   const toggle = (index: number) => {
-    setOpen((current) => (current === index ? null : index));
-    setVisited((current) =>
-      current.includes(index) ? current : [...current, index],
+    setOpenIndices((current) =>
+      current.includes(index)
+        ? current.filter((item) => item !== index)
+        : [...current, index],
     );
+  };
+
+  const toggleAll = () => {
+    if (allFilteredOpen) {
+      const visibleSet = new Set(filteredStops.map(({ index }) => index));
+      setOpenIndices((current) =>
+        current.filter((item) => !visibleSet.has(item)),
+      );
+      return;
+    }
+    setOpenIndices((current) => {
+      const next = new Set(current);
+      for (const { index } of filteredStops) next.add(index);
+      return Array.from(next);
+    });
   };
 
   return (
@@ -583,71 +576,99 @@ function JourneyMap() {
         index="02"
         kicker="Jurnal per minggu"
         title="Peta Perjalanan Magang"
-        description="Klik setiap titik untuk membuka cerita dan pelajarannya."
+        description="Klik setiap titik untuk membuka cerita dan pelajarannya, atau cari topik tertentu."
       />
 
       <Reveal>
-        <p className="journey-progress" role="status">
-          Titik dikunjungi:{" "}
-          <strong>
-            {visited.length}/{timeline.length}
-          </strong>
-        </p>
+        <div className="journey-toolbar">
+          <label className="journey-search">
+            <Icon name="search" size={16} />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Cari minggu, topik, atau tool (mis. Playwright, Docker)..."
+              aria-label="Cari catatan perjalanan magang"
+            />
+            {query ? (
+              <button
+                type="button"
+                className="journey-clear"
+                onClick={() => setQuery("")}
+                aria-label="Hapus pencarian"
+              >
+                <Icon name="x" size={15} />
+              </button>
+            ) : null}
+          </label>
+          <div className="journey-actions">
+            <span className="journey-count" role="status">
+              {filteredStops.length}/{timeline.length} catatan
+            </span>
+            <button
+              type="button"
+              className="journey-toggle-all"
+              onClick={toggleAll}
+              disabled={filteredStops.length === 0}
+            >
+              {allFilteredOpen ? "Tutup semua" : "Buka semua"}
+            </button>
+          </div>
+        </div>
       </Reveal>
 
       <Reveal>
-        <ol className="journey-list">
-          {timeline.map((stop, index) => {
-            const isOpen = open === index;
-            const isVisited = visited.includes(index);
-            return (
-              <li
-                key={stop.week}
-                className={`stop ${isOpen ? "is-open" : ""} ${
-                  isVisited ? "is-visited" : ""
-                }`}
-              >
-                <button
-                  type="button"
-                  className="stop-button"
-                  aria-expanded={isOpen}
-                  aria-controls={`stop-panel-${index}`}
-                  onClick={() => toggle(index)}
+        {filteredStops.length === 0 ? (
+          <p className="journey-empty">
+            Tidak ada catatan yang cocok dengan “{query}”.
+          </p>
+        ) : (
+          <ol className="journey-list">
+            {filteredStops.map(({ stop, index }) => {
+              const isOpen = openIndices.includes(index);
+              return (
+                <li
+                  key={stop.week}
+                  className={`stop ${isOpen ? "is-open" : ""}`}
                 >
-                  <span className="stop-dot" aria-hidden="true">
-                    {isVisited ? (
-                      <Icon name="check" size={16} />
-                    ) : (
-                      pad(index + 1)
-                    )}
-                  </span>
-                  <span className="stop-meta">
-                    <span className="stop-week">{stop.week}</span>
-                    <span className="stop-title">{stop.title}</span>
-                  </span>
-                  <span className="stop-chevron" aria-hidden="true">
-                    <Icon name="chevron-down" size={20} />
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    className="stop-button"
+                    aria-expanded={isOpen}
+                    aria-controls={`stop-panel-${index}`}
+                    onClick={() => toggle(index)}
+                  >
+                    <span className="stop-dot" aria-hidden="true">
+                      {pad(index + 1)}
+                    </span>
+                    <span className="stop-meta">
+                      <span className="stop-week">{stop.week}</span>
+                      <span className="stop-title">{stop.title}</span>
+                    </span>
+                    <span className="stop-chevron" aria-hidden="true">
+                      <Icon name="chevron-down" size={20} />
+                    </span>
+                  </button>
 
-                <div
-                  id={`stop-panel-${index}`}
-                  className="stop-panel"
-                  hidden={!isOpen}
-                >
-                  {isOpen ? (
-                    <>
-                      <p>{stop.story}</p>
-                      <p className="lesson">
-                        <strong>Pelajaran:</strong> {stop.lesson}
-                      </p>
-                    </>
-                  ) : null}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                  <div
+                    id={`stop-panel-${index}`}
+                    className="stop-panel"
+                    hidden={!isOpen}
+                  >
+                    {isOpen ? (
+                      <>
+                        <p>{stop.story}</p>
+                        <p className="lesson">
+                          <strong>Pelajaran:</strong> {stop.lesson}
+                        </p>
+                      </>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </Reveal>
     </section>
   );
@@ -765,7 +786,23 @@ function Skills() {
 }
 
 function Contact() {
+  const [copied, setCopied] = useState(false);
   const phoneHref = `tel:${profile.contacts.phone.replace(/[^0-9+]/g, "")}`;
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2500);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.contacts.email);
+      setCopied(true);
+    } catch {
+      window.location.href = `mailto:${profile.contacts.email}`;
+    }
+  };
 
   return (
     <section id="contact" className="section contact">
@@ -788,6 +825,23 @@ function Contact() {
           </a>
         </Reveal>
         <Reveal delay={70}>
+          <button
+            type="button"
+            className="contact-card contact-card-button"
+            onClick={handleCopyEmail}
+          >
+            <span className="contact-icon" aria-hidden="true">
+              <Icon name={copied ? "check" : "copy"} size={20} />
+            </span>
+            <span>
+              <strong>{copied ? "Email tersalin" : "Salin email"}</strong>
+              <small>
+                {copied ? "Siap ditempel di aplikasi Anda" : "Salin ke clipboard sekali klik"}
+              </small>
+            </span>
+          </button>
+        </Reveal>
+        <Reveal delay={140}>
           <a
             className="contact-card"
             href={profile.contacts.github}
@@ -803,18 +857,25 @@ function Contact() {
             </span>
           </a>
         </Reveal>
-        <Reveal delay={140}>
-          <div className="contact-card is-unavailable">
-            <span className="contact-icon" aria-hidden="true">
-              <Icon name="linkedin" size={20} />
-            </span>
-            <span>
-              <strong>{profile.contacts.linkedinLabel}</strong>
-              <small>profil sedang disiapkan</small>
-            </span>
-          </div>
-        </Reveal>
-        <Reveal delay={210}>
+        {profile.contacts.linkedin ? (
+          <Reveal delay={210}>
+            <a
+              className="contact-card"
+              href={profile.contacts.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="contact-icon" aria-hidden="true">
+                <Icon name="linkedin" size={20} />
+              </span>
+              <span>
+                <strong>LinkedIn</strong>
+                <small>{profile.contacts.linkedinLabel}</small>
+              </span>
+            </a>
+          </Reveal>
+        ) : null}
+        <Reveal delay={profile.contacts.linkedin ? 280 : 210}>
           <a className="contact-card" href={phoneHref}>
             <span className="contact-icon" aria-hidden="true">
               <Icon name="phone" size={20} />
@@ -899,24 +960,6 @@ function BackToTop() {
 // === [3] EKSEKUSI UTAMA / PUBLIC API (PEMANGGILAN SEBARIS) ===
 export default function App() {
   const [theme, setTheme] = useTheme();
-  const [eggClicks, setEggClicks] = useState(0);
-  const [showEgg, setShowEgg] = useState(false);
-
-  useEffect(() => {
-    if (!showEgg) return;
-    const timer = window.setTimeout(() => setShowEgg(false), 5000);
-    return () => window.clearTimeout(timer);
-  }, [showEgg]);
-
-  const handleNameClick = () => {
-    const next = eggClicks + 1;
-    if (next >= EGG_CLICKS) {
-      setShowEgg(true);
-      setEggClicks(0);
-      return;
-    }
-    setEggClicks(next);
-  };
 
   return (
     <>
@@ -930,7 +973,7 @@ export default function App() {
         }
       />
       <main id="main">
-        <Hero onNameClick={handleNameClick} showEgg={showEgg} />
+        <Hero />
         <About />
         <JourneyMap />
         <Projects />
