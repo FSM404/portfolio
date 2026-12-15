@@ -721,7 +721,7 @@ function Projects() {
     <section id="projects" className="section projects">
       <SectionHeading
         index="03"
-        kicker="Lima titik penting"
+        kicker="Dua titik penting"
         title="Proyek Selama Magang"
         description="Diceritakan secara umum: masalah, peran, proses, dan hasil."
       />

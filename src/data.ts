@@ -53,58 +53,22 @@ export const profile = {
 
 export const projects: Project[] = [
   {
-    id: "inbox",
-    tag: "Kolaborasi",
-    title: "Inbox Kolaboratif Waktu Nyata",
-    problem:
-      "Percakapan yang masuk perlu ditangani bersama. Tanpa aturan klaim yang jelas, dua orang bisa mengerjakan pesan yang sama dan hasilnya saling menimpa.",
-    role:
-      "Memegang backend inbox setelah split, lalu bertukar peran dengan frontend web: menyerahkan backend inbox dan mengambil frontend gateway.",
-    stack: ["NestJS", "Prisma", "PostgreSQL", "Socket.IO"],
-    process: [
-      "Memetakan status sebuah percakapan dari masuk sampai selesai.",
-      "Membuat mekanisme klaim yang aman ketika dua pengguna mengambil bersamaan.",
-      "Menambahkan catatan perpindahan agar riwayat tetap dapat dilacak.",
-      "Menghubungkan perubahan data ke antarmuka tanpa refresh halaman.",
-    ],
-    result:
-      "Pesan tidak lagi diambil dua kali, perpindahan tercatat, dan tim dapat melihat perubahan secara langsung.",
-  },
-  {
-    id: "qc",
+    id: "testing",
     tag: "Quality Control",
-    title: "Pengujian Antarmuka Otomatis & Dokumentasi Visual",
+    title: "Pengujian Otomatis & Load Testing",
     problem:
-      "Perubahan kecil pada tampilan sering merusak alur yang sudah berjalan. Pengecekan manual lambat, tidak konsisten, dan sulit diulang oleh orang lain.",
+      "Perubahan kecil pada tampilan sering merusak alur yang sudah berjalan, dan fitur yang terasa normal saat dipakai satu orang bisa melambat ketika dipakai banyak orang sekaligus.",
     role:
-      "Menyiapkan skenario pengujian otomatis, tangkapan layar multi-perangkat, dan rekaman alur untuk dokumentasi.",
-    stack: ["Playwright", "JavaScript", "Vite", "Node.js"],
+      "Menyiapkan skenario pengujian otomatis dengan Playwright, lalu mempelajari dan memakai JMeter untuk load test pada aplikasi internal yang sudah berjalan.",
+    stack: ["Playwright", "JavaScript", "JMeter", "Groovy", "HTTP", "JSON"],
     process: [
       "Menulis skrip Playwright dengan JavaScript untuk alur utama yang paling sering dipakai.",
-      "Menambahkan pemeriksaan tampilan dasar pada ukuran desktop dan ponsel.",
-      "Menyimpan tangkapan layar dan video sebagai artefak yang bisa dibuka kembali.",
-      "Merapikan perintah sehingga pengujian bisa dijalankan dari satu tempat.",
-    ],
-    result:
-      "Tujuh skenario otomatis, dua belas tangkapan layar, dan dua rekaman alur tersedia sebagai bahan verifikasi dan dokumentasi.",
-  },
-  {
-    id: "loadtest",
-    tag: "Performance",
-    title: "Load Testing dengan JMeter",
-    problem:
-      "Fitur yang terasa normal saat dipakai satu orang bisa melambat ketika dipakai banyak orang sekaligus. Tanpa beban buatan, batas performa aplikasi sulit diketahui.",
-    role:
-      "Melakukan load testing pada aplikasi internal yang sudah ada dan sedang dikembangkan, dengan mempelajari dan memakai JMeter: menyiapkan skrip, menjalankannya, lalu membaca hasilnya.",
-    stack: ["JMeter", "Groovy", "HTTP", "JSON"],
-    process: [
-      "Mempelajari dasar HTTP method serta request dan response berformat JSON.",
+      "Menambahkan pemeriksaan tampilan dasar pada ukuran desktop, lalu menyimpan tangkapan layar dan rekaman alur sebagai artefak.",
       "Membuat variabel dan memakai Groovy untuk menyimpan cookie agar sesi tetap terbawa antar-request.",
-      "Menyusun skenario beban lalu menjalankan load test pada aplikasi.",
-      "Membaca hasil untuk menemukan titik yang melambat di bawah beban.",
+      "Menyusun skenario beban, menjalankan load test, dan membaca hasilnya untuk menemukan titik yang melambat.",
     ],
     result:
-      "Aplikasi teruji di bawah beban buatan, dan titik yang butuh perhatian bisa diidentifikasi dari data hasil test.",
+      "Alur utama teruji otomatis pada tampilan desktop, dan aplikasi teruji di bawah beban buatan sehingga titik yang butuh perhatian bisa diidentifikasi dari data.",
   },
   {
     id: "gateway",
@@ -123,24 +87,6 @@ export const projects: Project[] = [
     ],
     result:
       "Komunikasi dua arah antara gateway dan inbox terverifikasi, status terkirim/gagal tercatat rapi, dan pengiriman massal tetap aman dipakai.",
-  },
-  {
-    id: "laporan",
-    tag: "Pelaporan",
-    title: "Laporan Penggunaan yang Konsisten",
-    problem:
-      "Log aktivitas dan ringkasan harian mudah tertukar. Di sisi antarmuka, filter mitra juga tertimpa kartu berikutnya ketika dibuka.",
-    role:
-      "Merapikan sumber data laporan dan memperbaiki perilaku dropdown pada tampilan pengguna.",
-    stack: ["React", "SQL", "Prisma"],
-    process: [
-      "Membedakan log kejadian dari akumulasi harian.",
-      "Memastikan pemilik data diambil dari sumber yang tepat.",
-      "Menguji dropdown pada beberapa ukuran layar.",
-      "Menambahkan pengujian agar perbaikan tidak hilang saat kode berubah.",
-    ],
-    result:
-      "Ringkasan harian menjadi lebih dapat dipercaya dan filter tetap terbaca di desktop maupun ponsel.",
   },
 ];
 
