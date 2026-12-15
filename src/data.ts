@@ -95,7 +95,7 @@ export const projects: Project[] = [
     problem:
       "Fitur yang terasa normal saat dipakai satu orang bisa melambat ketika dipakai banyak orang sekaligus. Tanpa beban buatan, batas performa aplikasi sulit diketahui.",
     role:
-      "Mempelajari dan memakai JMeter untuk load test aplikasi internal, menyiapkan skrip, menjalankannya, lalu membaca hasilnya.",
+      "Melakukan load testing pada aplikasi internal yang sudah ada dan sedang dikembangkan, dengan mempelajari dan memakai JMeter: menyiapkan skrip, menjalankannya, lalu membaca hasilnya.",
     stack: ["JMeter", "Groovy", "HTTP", "JSON"],
     process: [
       "Mempelajari dasar HTTP method serta request dan response berformat JSON.",
