@@ -89,13 +89,31 @@ export const projects: Project[] = [
       "Tujuh skenario otomatis, dua belas tangkapan layar, dan dua rekaman alur tersedia sebagai bahan verifikasi dan dokumentasi.",
   },
   {
+    id: "loadtest",
+    tag: "Performance",
+    title: "Load Testing dengan JMeter",
+    problem:
+      "Fitur yang terasa normal saat dipakai satu orang bisa melambat ketika dipakai banyak orang sekaligus. Tanpa beban buatan, batas performa aplikasi sulit diketahui.",
+    role:
+      "Mempelajari dan memakai JMeter untuk load test Bisnisku, menyiapkan skrip, menjalankannya, lalu membaca hasilnya.",
+    stack: ["JMeter", "HTTP", "JSON"],
+    process: [
+      "Mempelajari dasar HTTP method serta request dan response berformat JSON.",
+      "Membuat variabel untuk menyimpan cookie agar sesi tetap terbawa antar-request.",
+      "Menyusun skenario beban lalu menjalankan load test pada aplikasi.",
+      "Membaca hasil untuk menemukan titik yang melambat di bawah beban.",
+    ],
+    result:
+      "Aplikasi teruji di bawah beban buatan, dan titik yang butuh perhatian bisa diidentifikasi dari data hasil test.",
+  },
+  {
     id: "gateway",
     tag: "Integrasi",
-    title: "Jembatan Pengiriman Pesan Dua Arah",
+    title: "Gateway & Inbox Pesan Dua Arah",
     problem:
-      "Sistem inbox perlu berbicara dengan layanan pengirim pesan lokal tanpa membocorkan kredensial atau detail teknis yang tidak perlu.",
+      "Sistem inbox dan gateway perlu berbicara dengan layanan pengirim pesan lokal tanpa membocorkan kredensial atau detail teknis yang tidak perlu.",
     role:
-      "Menghubungkan alur kirim dan terima, memastikan status pengiriman tercatat, serta menambah pengiriman massal termasuk ke grup.",
+      "Menghubungkan alur kirim dan terima antara gateway dan inbox, memastikan status pengiriman tercatat, serta menambah pengiriman massal termasuk ke grup.",
     stack: ["REST API", "Node.js", "Antrean", "PostgreSQL"],
     process: [
       "Memisahkan data yang boleh ditampilkan dari data yang harus tetap tersembunyi.",
@@ -104,7 +122,7 @@ export const projects: Project[] = [
       "Menambahkan aturan agar satu grup menerima satu pesan, bukan satu per anggota.",
     ],
     result:
-      "Komunikasi dua arah terverifikasi, status terkirim/gagal tercatat rapi, dan pengiriman massal tetap aman dipakai.",
+      "Komunikasi dua arah antara gateway dan inbox terverifikasi, status terkirim/gagal tercatat rapi, dan pengiriman massal tetap aman dipakai.",
   },
   {
     id: "laporan",
