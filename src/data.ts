@@ -78,9 +78,9 @@ export const projects: Project[] = [
       "Perubahan kecil pada tampilan sering merusak alur yang sudah berjalan. Pengecekan manual lambat, tidak konsisten, dan sulit diulang oleh orang lain.",
     role:
       "Menyiapkan skenario pengujian otomatis, tangkapan layar multi-perangkat, dan rekaman alur untuk dokumentasi.",
-    stack: ["Playwright", "TypeScript", "Vite", "Node.js"],
+    stack: ["Playwright", "JavaScript", "Vite", "Node.js"],
     process: [
-      "Menulis skenario pengujian untuk alur utama yang paling sering dipakai.",
+      "Menulis skrip Playwright dengan JavaScript untuk alur utama yang paling sering dipakai.",
       "Menambahkan pemeriksaan tampilan dasar pada ukuran desktop dan ponsel.",
       "Menyimpan tangkapan layar dan video sebagai artefak yang bisa dibuka kembali.",
       "Merapikan perintah sehingga pengujian bisa dijalankan dari satu tempat.",
