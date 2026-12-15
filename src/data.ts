@@ -95,7 +95,7 @@ export const projects: Project[] = [
     problem:
       "Fitur yang terasa normal saat dipakai satu orang bisa melambat ketika dipakai banyak orang sekaligus. Tanpa beban buatan, batas performa aplikasi sulit diketahui.",
     role:
-      "Mempelajari dan memakai JMeter untuk load test Bisnisku, menyiapkan skrip, menjalankannya, lalu membaca hasilnya.",
+      "Mempelajari dan memakai JMeter untuk load test aplikasi internal, menyiapkan skrip, menjalankannya, lalu membaca hasilnya.",
     stack: ["JMeter", "HTTP", "JSON"],
     process: [
       "Mempelajari dasar HTTP method serta request dan response berformat JSON.",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
       "Sistem inbox dan gateway perlu berbicara dengan layanan pengirim pesan lokal tanpa membocorkan kredensial atau detail teknis yang tidak perlu.",
     role:
       "Menghubungkan alur kirim dan terima antara gateway dan inbox, memastikan status pengiriman tercatat, serta menambah pengiriman massal termasuk ke grup.",
-    stack: ["REST API", "Node.js", "Antrean", "PostgreSQL"],
+    stack: ["NestJS", "Prisma", "PostgreSQL", "Redis", "BullMQ", "Socket.IO"],
     process: [
       "Memisahkan data yang boleh ditampilkan dari data yang harus tetap tersembunyi.",
       "Melacak status setiap pengiriman dari antrean sampai selesai.",
@@ -156,7 +156,7 @@ export const timeline: TimelineStop[] = [
     week: "Juli",
     title: "Banyak testing: manual, Playwright, dan JMeter",
     story:
-      "Bulan kedua dipenuhi tugas testing, baik manual maupun otomatis dengan Playwright, lalu berlanjut ke JMeter untuk load test Bisnisku. Dari sini saya mulai terbiasa berpindah alat dan melihat sisi berbeda dari pengujian yang sama.",
+      "Bulan kedua dipenuhi tugas testing, baik manual maupun otomatis dengan Playwright, lalu berlanjut ke JMeter untuk load test aplikasi internal. Dari sini saya mulai terbiasa berpindah alat dan melihat sisi berbeda dari pengujian yang sama.",
     lesson: "Berganti-ganti alat justru memperkuat pemahaman dasar.",
   },
   {
