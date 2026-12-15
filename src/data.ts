@@ -42,7 +42,7 @@ export const profile = {
     "Selama magang sebagai Intern Fullstack di BeOne Optima Solusi, saya belajar bahwa menulis kode hanyalah satu bagian. Saya juga perlu memahami bagaimana frontend dan backend saling bicara, bagaimana hasil diuji, dan bagaimana orang lain memakai apa yang kita bangun. Tim intern di sini memakai AI sebagai alat bantu untuk mempercepat riset, debugging, dan dokumentasi — selama hasil akhirnya tetap saya pahami dan bisa saya jelaskan.",
   ],
   contacts: {
-    email: "fauzan.sammy5@smk.belajar.id",
+    email: "fauzansammymochtar@gmail.com",
     phone: "0881-7545-943",
     github: "https://github.com/FSM404",
     linkedin: "", // Kosong karena belum punya profil LinkedIn
