@@ -536,7 +536,7 @@ function JourneyMap() {
     .filter(({ stop }) => {
       if (!normalizedQuery) return true;
       return (
-        stop.week.toLowerCase().includes(normalizedQuery) ||
+        stop.month.toLowerCase().includes(normalizedQuery) ||
         stop.title.toLowerCase().includes(normalizedQuery) ||
         stop.story.toLowerCase().includes(normalizedQuery) ||
         stop.lesson.toLowerCase().includes(normalizedQuery)
@@ -628,7 +628,7 @@ function JourneyMap() {
               const isOpen = openIndices.includes(index);
               return (
                 <li
-                  key={stop.week}
+                  key={stop.month}
                   className={`stop ${isOpen ? "is-open" : ""}`}
                 >
                   <button
@@ -642,7 +642,7 @@ function JourneyMap() {
                       {pad(index + 1)}
                     </span>
                     <span className="stop-meta">
-                      <span className="stop-week">{stop.week}</span>
+                      <span className="stop-month">{stop.month}</span>
                       <span className="stop-title">{stop.title}</span>
                     </span>
                     <span className="stop-chevron" aria-hidden="true">

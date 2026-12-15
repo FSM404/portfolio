@@ -727,7 +727,7 @@ h2 {
   flex-direction: column;
 }
 
-.stop-week {
+.stop-month {
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 700;

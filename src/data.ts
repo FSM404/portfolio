@@ -15,7 +15,7 @@ export type Project = {
 };
 
 export type TimelineStop = {
-  week: string;
+  month: string;
   title: string;
   story: string;
   lesson: string;
@@ -59,8 +59,8 @@ export const projects: Project[] = [
     problem:
       "Percakapan yang masuk perlu ditangani bersama. Tanpa aturan klaim yang jelas, dua orang bisa mengerjakan pesan yang sama dan hasilnya saling menimpa.",
     role:
-      "Membangun web dan server lokal, merancang alur pengambilan serta perpindahan percakapan, dan menambahkan pembaruan status langsung di layar.",
-    stack: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Socket.IO"],
+      "Memegang backend inbox setelah split, lalu bertukar peran dengan frontend web: menyerahkan backend inbox dan mengambil frontend gateway.",
+    stack: ["NestJS", "Prisma", "PostgreSQL", "Socket.IO"],
     process: [
       "Memetakan status sebuah percakapan dari masuk sampai selesai.",
       "Membuat mekanisme klaim yang aman ketika dua pengguna mengambil bersamaan.",
@@ -146,56 +146,56 @@ export const projects: Project[] = [
 
 export const timeline: TimelineStop[] = [
   {
-    week: "Juni",
+    month: "Juni",
     title: "Persiapan environment dan tugas QC pertama",
     story:
       "Bulan pertama dimulai dengan orientasi kantor dan pengenalan tim, lalu menyiapkan environment pengembangan dengan bantuan Devin: rencana awal memakai Podman, lalu berganti ke Docker CLI di WSL2. Setelah environment siap, saya mendapat tugas QC pertama menggunakan Playwright.",
     lesson: "Fondasi environment yang rapi memudahkan semua pekerjaan berikutnya.",
   },
   {
-    week: "Juli",
+    month: "Juli",
     title: "Banyak testing: manual, Playwright, dan JMeter",
     story:
       "Bulan kedua dipenuhi tugas testing, baik manual maupun otomatis dengan Playwright, lalu berlanjut ke JMeter untuk load test aplikasi internal. Dari sini saya mulai terbiasa berpindah alat dan melihat sisi berbeda dari pengujian yang sama.",
     lesson: "Berganti-ganti alat justru memperkuat pemahaman dasar.",
   },
   {
-    week: "Agustus",
+    month: "Agustus",
     title: "WhatsApp gateway bersama tim tiga orang",
     story:
       "Bulan ini saya mulai mengerjakan project yang masih berjalan sampai sekarang, yaitu WhatsApp gateway, dalam tim tiga orang: saya di backend, satu orang di frontend web, dan satu orang di frontend mobile. Di awal bulan saya juga sempat mengikuti TOEIC setelah terpilih, dan di masa ini saya banyak belajar dasar HTTP: method seperti GET dan POST, body JSON pada request dan response, serta pembuatan variabel untuk menyimpan cookie dan sebagainya.",
     lesson: "Pembagian peran yang jelas membuat pekerjaan tim lebih cepat bergerak.",
   },
   {
-    week: "September",
+    month: "September",
     title: "Update, bug fixing, dan mulai dipakai internal",
     story:
       "September dipenuhi pembaruan project: penambahan fitur, bug fixing, dan perbaikan lain. Project ini juga sudah dipakai secara internal.",
     lesson: "Perbaikan kecil yang terus-menerus membuat produk layak dipakai.",
   },
   {
-    week: "Oktober",
-    title: "Backend dipecah dua, lalu jadi fullstack",
+    month: "Oktober",
+    title: "Backend dipecah dua, lalu bertukar peran",
     story:
-      "Backend dipecah menjadi dua agar tidak monolith: gateway dan inbox menjadi dua project terpisah. Pemisahan itu dikerjakan oleh teman saya saat saya pergi untuk gladi bersih TKA; setelah kembali saya merapikannya dengan menghapus dead code, membuang data database yang tidak berguna, lalu melakukan hardening di kedua backend. Setelah TKA yang riil, saya menjadi fullstack gateway, dan frontend web yang tadinya menggarap dua web kini menjadi fullstack inbox.",
+      "Backend dipecah menjadi dua agar tidak monolith: gateway dan inbox menjadi dua project terpisah. Pemisahan itu dikerjakan oleh teman saya saat saya pergi untuk gladi bersih TKA; setelah kembali saya merapikannya dengan menghapus dead code, membuang data database yang tidak berguna, lalu melakukan hardening di kedua backend. Setelah TKA yang riil, saya bertukar peran dengan frontend web: saya menyerahkan backend inbox dan mengambil frontend gateway.",
     lesson: "Memahami alasan di balik perubahan arsitektur lebih penting daripada hanya memindahkan kode.",
   },
   {
-    week: "November",
+    month: "November",
     title: "Menyelaraskan gateway dan inbox",
     story:
-      "Sebagai fullstack, tugas saya menyelaraskan backend gateway dan frontend gateway agar saling terhubung, sekaligus memperbaiki contract API dan tampilan web.",
+      "Sebagai pemegang frontend gateway, tugas saya menyelaraskan backend gateway dan frontend gateway agar saling terhubung, sekaligus memperbaiki contract API dan tampilan web.",
     lesson: "Kesepakatan kontrak API menyelamatkan banyak waktu debugging.",
   },
   {
-    week: "Desember",
+    month: "Desember",
     title: "Bulan terakhir",
     story:
       "Bulan terakhir dipakai untuk merapikan sisa pekerjaan, menyiapkan serah terima, serta menyelesaikan portofolio dan catatan akhir menjelang penutupan PKL pada 22 Desember.",
     lesson: "Menutup pekerjaan dengan rapi sama pentingnya dengan memulainya.",
   },
   {
-    week: "22 Des 2026",
+    month: "22 Des 2026",
     title: "Penutupan PKL (rencana)",
     story:
       "Titik akhir yang direncanakan: serah terima, refleksi, dan portofolio yang sudah live lebih dulu. Saya sengaja menandainya sebagai rencana, bukan cerita yang sudah terjadi.",
