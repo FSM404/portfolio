@@ -574,7 +574,7 @@ function JourneyMap() {
     <section id="timeline" className="section timeline">
       <SectionHeading
         index="02"
-        kicker="Jurnal per minggu"
+        kicker="Jurnal per bulan"
         title="Peta Perjalanan Magang"
         description="Klik setiap titik untuk membuka cerita dan pelajarannya, atau cari topik tertentu."
       />
@@ -587,7 +587,7 @@ function JourneyMap() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cari minggu, topik, atau tool (mis. Playwright, Docker)..."
+              placeholder="Cari bulan, topik, atau tool (mis. Playwright, Docker)..."
               aria-label="Cari catatan perjalanan magang"
             />
             {query ? (
