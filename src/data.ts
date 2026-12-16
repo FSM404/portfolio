@@ -3,6 +3,11 @@
 // menyentuh komponen. Tidak ada data internal, kredensial, atau endpoint
 // sensitif yang disimpan di repo ini.
 
+export type ProjectMetric = {
+  value: string;
+  label: string;
+};
+
 export type Project = {
   id: string;
   tag: string;
@@ -12,6 +17,7 @@ export type Project = {
   stack: string[];
   process: string[];
   result: string;
+  metrics: ProjectMetric[];
 };
 
 export type TimelineStop = {
@@ -69,6 +75,10 @@ export const projects: Project[] = [
     ],
     result:
       "Alur utama teruji otomatis pada tampilan desktop, dan aplikasi teruji di bawah beban buatan sehingga titik yang butuh perhatian bisa diidentifikasi dari data.",
+    metrics: [
+      { value: "Desktop", label: "viewport teruji otomatis" },
+      { value: "JMeter", label: "skenario beban dijalankan" },
+    ],
   },
   {
     id: "gateway",
@@ -87,6 +97,10 @@ export const projects: Project[] = [
     ],
     result:
       "Komunikasi dua arah antara gateway dan inbox terverifikasi, status terkirim/gagal tercatat rapi, dan pengiriman massal tetap aman dipakai.",
+    metrics: [
+      { value: "2 arah", label: "kirim & terima terhubung" },
+      { value: "Grup", label: "satu pesan per grup" },
+    ],
   },
 ];
 
