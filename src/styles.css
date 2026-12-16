@@ -3061,3 +3061,118 @@ html[data-paper="night"] .paper-toggle {
 html[data-paper="night"] .brand-mark {
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
 }
+
+/* Secret sketchbook easter egg */
+.slime-crown.is-hidden {
+  display: none;
+}
+
+.slime-pet.is-backflip .slime-art {
+  animation: slime-backflip 0.9s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.slime-confetti {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.slime-confetti span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(28, 25, 23, 0.4);
+  animation: confetti-burst 0.9s ease-out forwards;
+}
+
+.slime-confetti span:nth-child(1) {
+  --x: -38px;
+  --y: -28px;
+  --r: 20deg;
+  background: #dc2626;
+}
+
+.slime-confetti span:nth-child(2) {
+  --x: -18px;
+  --y: -42px;
+  --r: -30deg;
+  background: #b45309;
+}
+
+.slime-confetti span:nth-child(3) {
+  --x: 4px;
+  --y: -48px;
+  --r: 60deg;
+  background: #0284c7;
+}
+
+.slime-confetti span:nth-child(4) {
+  --x: 24px;
+  --y: -36px;
+  --r: -12deg;
+  background: #0369a1;
+}
+
+.slime-confetti span:nth-child(5) {
+  --x: 38px;
+  --y: -20px;
+  --r: 40deg;
+  background: #15803d;
+}
+
+.secret-stamp {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 41;
+  padding: 6px 9px;
+  border: 1.5px solid var(--text);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 2px 2px 0 var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+@keyframes slime-backflip {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  35% {
+    transform: translateY(-44px) rotate(-180deg) scaleY(1.12);
+  }
+  70% {
+    transform: translateY(-16px) rotate(-320deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-360deg);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y))
+      rotate(calc(var(--r) + 180deg));
+  }
+}
+
+@media (max-width: 720px) {
+  .secret-stamp {
+    bottom: 76px;
+    left: 10px;
+    font-size: 0.5rem;
+  }
+}

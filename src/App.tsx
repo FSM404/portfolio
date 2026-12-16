@@ -96,6 +96,7 @@ const PROCESS_STEPS = [
 ];
 
 const PAPER_KEY = "fauzan-portfolio-paper";
+const SECRET_KEY = "fauzan-portfolio-secret";
 
 const GREETINGS = [
   "Hi! 👋",
@@ -384,6 +385,7 @@ function SlimeArt({
   blink = false,
   sleepy = false,
   direction = "center",
+  secret = false,
 }: {
   element: ElementId;
   size?: number;
@@ -391,6 +393,7 @@ function SlimeArt({
   blink?: boolean;
   sleepy?: boolean;
   direction?: "left" | "right" | "center";
+  secret?: boolean;
 }) {
   return (
     <svg
@@ -414,7 +417,10 @@ function SlimeArt({
         ry="3.4"
         transform="rotate(-25 17 15)"
       />
-      <g key={element} className={`slime-crown slime-crown--${element}`}>
+      <g
+        key={element}
+        className={`slime-crown slime-crown--${element} ${secret ? "is-hidden" : ""}`}
+      >
         {element === "fire" && (
           <path d="M26 5c-2-3 0-5 3-5 0 3 3 4 3 7 0 2-1.5 3.5-3.5 3.5S25 9 25 7.5c0-1 .5-1.7 1-2.5.4 1 1 1.6 2 1.6Z" />
         )}
@@ -445,6 +451,20 @@ function SlimeArt({
           </>
         )}
       </g>
+      {secret && (
+        <g className="slime-crown slime-crown--secret">
+          <path
+            d="M17 9 19 1l7 4 7-4 2 8Z"
+            fill="#f59e0b"
+            stroke="#1c1917"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="22" cy="5.5" r="1" fill="#1c1917" />
+          <circle cx="26" cy="6.5" r="1" fill="#1c1917" />
+          <circle cx="30" cy="5.5" r="1" fill="#1c1917" />
+        </g>
+      )}
       {sleepy ? (
         <g className="slime-eyes slime-eyes--sleepy">
           <path d="M16 29h6M30 29h6" />
@@ -657,11 +677,20 @@ export default function App() {
     "center",
   );
   const [hopPhase, setHopPhase] = useState<
-    "idle" | "crouch" | "air" | "land" | "greeting"
+    "idle" | "crouch" | "air" | "land" | "greeting" | "backflip"
   >("idle");
   const [greeting, setGreeting] = useState<string | null>(null);
   const [footerHover, setFooterHover] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [secretUnlocked, setSecretUnlocked] = useState(() => {
+    try {
+      return sessionStorage.getItem(SECRET_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [confettiKey, setConfettiKey] = useState(0);
+  const tapTimes = useRef<number[]>([]);
   const activeSection = useActiveSection();
   const currentElement =
     SECTIONS.find((section) => section.id === activeSection)?.element ?? "fire";
@@ -855,6 +884,28 @@ export default function App() {
 
   const greetOnClick = () => {
     if (!companionOn) return;
+    const now = Date.now();
+    tapTimes.current = [...tapTimes.current, now].filter(
+      (time) => now - time <= 3000,
+    );
+    if (!secretUnlocked && tapTimes.current.length >= 5) {
+      tapTimes.current = [];
+      setSecretUnlocked(true);
+      try {
+        sessionStorage.setItem(SECRET_KEY, "1");
+      } catch {
+        /* sessionStorage bisa diblokir */
+      }
+      setConfettiKey((previous) => previous + 1);
+      showGreeting("You found my secret! 👑");
+      setHopPhase("backflip");
+      window.clearTimeout(greetPhaseTimer.current);
+      greetPhaseTimer.current = window.setTimeout(
+        () => setHopPhase("idle"),
+        900,
+      );
+      return;
+    }
     showGreeting("Hi! 👋");
     setHopPhase("greeting");
     window.clearTimeout(greetPhaseTimer.current);
@@ -929,6 +980,15 @@ export default function App() {
               {greeting}
             </div>
           )}
+          {confettiKey > 0 && (
+            <span key={confettiKey} className="slime-confetti" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </span>
+          )}
           <button
             className={`slime-pet is-${hopPhase} is-${slimeDir}`}
             onClick={greetOnClick}
@@ -941,8 +1001,15 @@ export default function App() {
               blink={blink}
               sleepy={sleeping}
               direction={slimeDir}
+              secret={secretUnlocked}
             />
           </button>
+        </div>
+      )}
+
+      {secretUnlocked && (
+        <div className="secret-stamp">
+          [ ★ SECRET EXPLORER · CRAFTED WITH CURIOSITY ]
         </div>
       )}
 
