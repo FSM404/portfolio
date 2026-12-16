@@ -633,7 +633,6 @@ function CaseStudyModal({
 
 // === [3] EKSEKUSI UTAMA / PUBLIC API (PEMANGGILAN SEBARIS) ===
 export default function App() {
-  const [locked, setLocked] = useState<ElementId | null>(null);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
   const [companionOn, setCompanionOn] = useState(true);
@@ -666,7 +665,7 @@ export default function App() {
   const activeSection = useActiveSection();
   const currentElement =
     SECTIONS.find((section) => section.id === activeSection)?.element ?? "fire";
-  const activeElement = locked ?? currentElement;
+  const activeElement = currentElement;
   const activeMeta =
     SECTIONS.find((section) => section.id === activeSection) ?? SECTIONS[0];
   const activeIndex = SECTIONS.findIndex(
@@ -829,9 +828,6 @@ export default function App() {
     if (meta && canvas) meta.setAttribute("content", canvas);
   }, [activeElement, paper, paperMode]);
 
-  const toggleLock = (id: ElementId) =>
-    setLocked((previous) => (previous === id ? null : id));
-
   const cyclePaper = () =>
     setPaperMode((previous) =>
       previous === "auto" ? "day" : previous === "day" ? "night" : "auto",
@@ -881,25 +877,6 @@ export default function App() {
           <span className="brand-role">Elemental portfolio</span>
         </a>
         <div className="header-tools">
-        <div className="lens" role="group" aria-label="Elemental lens">
-          {ELEMENTS.map((element) => (
-            <button
-              key={element.id}
-              className={`lens-button ${activeElement === element.id ? "is-active" : ""}`}
-              onClick={() => toggleLock(element.id)}
-              aria-pressed={locked === element.id}
-              title={element.note}
-            >
-              <Icon name={element.icon} size={14} />
-              <span>{element.name}</span>
-            </button>
-          ))}
-          {locked && (
-            <button className="lens-auto" onClick={() => setLocked(null)}>
-              Auto
-            </button>
-          )}
-        </div>
         <button
           className="paper-toggle"
           onClick={cyclePaper}
