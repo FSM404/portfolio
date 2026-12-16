@@ -925,7 +925,7 @@ export default function App() {
       <header className="lens-bar">
         <a className="brand" href="#hero" aria-label="Fauzan — beranda">
           <span className="brand-mark">FSM</span>
-          <span className="brand-role">Elemental portfolio</span>
+          <span className="brand-role">Elemental portofolio</span>
         </a>
         <div className="header-tools">
         <button
@@ -1019,7 +1019,7 @@ export default function App() {
           <div className="hero-copy reveal">
             <p className="eyebrow">
               <span className="eyebrow-dot" />
-              Elemental portfolio · Api
+              Elemental portofolio · Api
             </p>
             <h1 id="hero-title" className="display-title">
               Fauzan
@@ -1362,7 +1362,7 @@ export default function App() {
           <span>Intern Fullstack</span>
         </a>
         <span>© 2026 {profile.name}</span>
-        <span>Elemental portfolio · React + Vite</span>
+        <span>Elemental portofolio · React + Vite</span>
       </footer>
 
       {activeProject && (
