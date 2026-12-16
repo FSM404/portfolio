@@ -95,6 +95,8 @@ const PROCESS_STEPS = [
   },
 ];
 
+const PAPER_KEY = "fauzan-portfolio-paper";
+
 const GREETINGS = [
   "Hi! 👋",
   "Hi there!",
@@ -120,6 +122,32 @@ const PRINCIPLES = [
 
 const asset = (path: string): string =>
   `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
+function BeoneLogo({ className = "" }: { className?: string }) {
+  return (
+    <span className={`beone-logo-set ${className}`.trim()}>
+      <img
+        className="beone-logo beone-logo--day"
+        src={asset("beone-logo-dark.png")}
+        alt="BeOne Optima Solusi"
+        width="483"
+        height="169"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        className="beone-logo beone-logo--night"
+        src={asset("beone-logo-white.png")}
+        alt=""
+        aria-hidden="true"
+        width="483"
+        height="169"
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  );
+}
 
 type StrokeIcon =
   | "flame"
@@ -609,6 +637,19 @@ export default function App() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
   const [companionOn, setCompanionOn] = useState(true);
+  const [paperMode, setPaperMode] = useState<"auto" | "day" | "night">(() => {
+    try {
+      const saved = localStorage.getItem(PAPER_KEY);
+      return saved === "day" || saved === "night" ? saved : "auto";
+    } catch {
+      return "auto";
+    }
+  });
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+  const paper =
+    paperMode === "auto" ? (systemDark ? "night" : "day") : paperMode;
   const [scrollMotion, setScrollMotion] = useState<"idle" | "up" | "down">(
     "idle",
   );
@@ -658,6 +699,15 @@ export default function App() {
   }, []);
 
   useReveal();
+
+  // Preferensi warna OS untuk mode Auto.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const update = () => setSystemDark(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Preferensi reduced motion (ikut perubahan sistem).
   useEffect(() => {
@@ -765,12 +815,33 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.element = activeElement;
+    document.documentElement.dataset.paper = paper;
+    try {
+      if (paperMode === "auto") localStorage.removeItem(PAPER_KEY);
+      else localStorage.setItem(PAPER_KEY, paperMode);
+    } catch {
+      /* localStorage bisa diblokir */
+    }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", "#120B09");
-  }, [activeElement]);
+    const canvas = getComputedStyle(document.documentElement)
+      .getPropertyValue("--canvas")
+      .trim();
+    if (meta && canvas) meta.setAttribute("content", canvas);
+  }, [activeElement, paper, paperMode]);
 
   const toggleLock = (id: ElementId) =>
     setLocked((previous) => (previous === id ? null : id));
+
+  const cyclePaper = () =>
+    setPaperMode((previous) =>
+      previous === "auto" ? "day" : previous === "day" ? "night" : "auto",
+    );
+  const paperLabel =
+    paperMode === "auto"
+      ? "Auto"
+      : paperMode === "day"
+        ? "Daylight"
+        : "Night";
 
   const copyEmail = async () => {
     try {
@@ -802,16 +873,14 @@ export default function App() {
       <a className="skip-link" href="#main">
         Langsung ke konten
       </a>
-      <div className="ambient" aria-hidden="true">
-        <span className="ambient-glow" />
-        <span className="ambient-grid" />
-      </div>
+      <div className="paper-grain" aria-hidden="true" />
 
       <header className="lens-bar">
         <a className="brand" href="#hero" aria-label="Fauzan — beranda">
           <span className="brand-mark">FSM</span>
           <span className="brand-role">Elemental portfolio</span>
         </a>
+        <div className="header-tools">
         <div className="lens" role="group" aria-label="Elemental lens">
           {ELEMENTS.map((element) => (
             <button
@@ -832,6 +901,14 @@ export default function App() {
           )}
         </div>
         <button
+          className="paper-toggle"
+          onClick={cyclePaper}
+          aria-label={`Paper stock: ${paperLabel}. Klik untuk ganti.`}
+        >
+          <span className="paper-toggle-label">Paper</span>
+          <span className="paper-toggle-value">{paperLabel}</span>
+        </button>
+        <button
           className={`companion-toggle ${companionOn ? "is-on" : ""}`}
           onClick={() => setCompanionOn((previous) => !previous)}
           aria-pressed={companionOn}
@@ -839,6 +916,7 @@ export default function App() {
           <span className="companion-dot" aria-hidden="true" />
           Pet: {companionOn ? "On" : "Off"}
         </button>
+        </div>
       </header>
 
       <nav className="compass" aria-label="Elemental compass">
@@ -918,14 +996,7 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              <img
-                src={asset("beone-logo-white.png")}
-                alt=""
-                width="483"
-                height="169"
-                loading="lazy"
-                decoding="async"
-              />
+              <BeoneLogo />
               <span>{profile.role} · {profile.company}</span>
               <Icon name="arrow-up-right" size={13} />
             </a>
@@ -1200,14 +1271,7 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <img
-                  src={asset("beone-logo-white.png")}
-                  alt=""
-                  width="483"
-                  height="169"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <BeoneLogo />
                 <span>{profile.company}</span>
                 <Icon name="arrow-up-right" size={13} />
               </a>
@@ -1250,14 +1314,7 @@ export default function App() {
           target="_blank"
           rel="noreferrer"
         >
-          <img
-            src={asset("beone-logo-white.png")}
-            alt="BeOne Optima Solusi"
-            width="483"
-            height="169"
-            loading="lazy"
-            decoding="async"
-          />
+          <BeoneLogo />
           <span>Intern Fullstack</span>
         </a>
         <span>© 2026 {profile.name}</span>

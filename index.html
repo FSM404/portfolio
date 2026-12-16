@@ -20,13 +20,29 @@
     <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="sitemap.xml" />
-    <meta name="theme-color" content="#120B09" />
+    <meta name="theme-color" content="#FAF6F0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Set paper stock sebelum render agar tidak ada flash terang di mode malam.
+      (function () {
+        try {
+          var mode = localStorage.getItem("fauzan-portfolio-paper");
+          if (mode !== "day" && mode !== "night") mode = "auto";
+          var night =
+            mode === "night" ||
+            (mode === "auto" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.paper = night ? "night" : "day";
+        } catch (error) {
+          /* localStorage bisa diblokir; pakai default sistem via React. */
+        }
+      })();
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />

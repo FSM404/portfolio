@@ -2016,9 +2016,18 @@ button {
     padding: 6px 8px;
   }
 
+  .header-tools {
+    gap: 4px;
+  }
+
+  .paper-toggle,
   .companion-toggle {
-    padding: 6px 8px;
-    font-size: 0.62rem;
+    padding: 6px 7px;
+    font-size: 0.58rem;
+  }
+
+  .paper-toggle-label {
+    display: none;
   }
 
   .slime-floor {
@@ -2045,4 +2054,1010 @@ button {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ======================================================================
+   v3.0 — Tactile Paper & Elemental Zine
+   Lapisan override editorial: kertas arsip, tinta charcoal, stempel,
+   index card, dan offset shadow solid (tanpa glassmorphism/neon).
+   ====================================================================== */
+:root {
+  color-scheme: light;
+  --text: #1c1917;
+  --muted: #57534e;
+  --paper-muted: #78716c;
+  --surface: #fffdf9;
+  --surface-strong: #f5efe6;
+  --line: #1c1917;
+  --line-strong: #1c1917;
+  --accent: #dc2626;
+  --accent-soft: rgba(220, 38, 38, 0.12);
+  --canvas: #faf6f0;
+  --tape: rgba(214, 211, 209, 0.55);
+  --shadow: 4px 4px 0 #1c1917;
+  --shadow-press: 2px 2px 0 #1c1917;
+  --radius: 4px;
+  --font-mono: "JetBrains Mono", "Space Mono", ui-monospace, monospace;
+}
+
+html[data-element="fire"] {
+  --accent: #dc2626;
+  --accent-soft: rgba(220, 38, 38, 0.12);
+  --canvas: #faf6f0;
+}
+
+html[data-element="earth"] {
+  --accent: #b45309;
+  --accent-soft: rgba(180, 83, 9, 0.13);
+  --canvas: #f3ece1;
+}
+
+html[data-element="wind"] {
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --canvas: #f4f8fb;
+}
+
+html[data-element="water"] {
+  --accent: #0369a1;
+  --accent-soft: rgba(3, 105, 161, 0.12);
+  --canvas: #eff6fa;
+}
+
+html[data-element="plants"] {
+  --accent: #15803d;
+  --accent-soft: rgba(21, 128, 61, 0.12);
+  --canvas: #f1f7f2;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fffdf9;
+}
+
+.skip-link {
+  background: var(--accent);
+  color: #fffdf9;
+  border: 1.5px solid var(--text);
+}
+
+:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+
+/* Fiber grain: SVG noise, jauh di bawah batas 4% opacity. */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+/* Header sebagai strip kertas + index tabs */
+.lens-bar {
+  border-top: 0;
+  border-bottom: 1.5px solid var(--text);
+  background: color-mix(in srgb, var(--canvas) 94%, #fff);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--accent);
+  color: #fffdf9;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--text);
+}
+
+.brand-role {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+}
+
+.lens {
+  align-items: flex-end;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.lens-button,
+.lens-auto {
+  min-height: 32px;
+  border: 1px solid var(--text);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lens-button + .lens-button {
+  border-left-style: dashed;
+}
+
+.lens-button:hover {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.lens-button.is-active {
+  background: var(--accent);
+  color: #fffdf9;
+  transform: translateY(2px);
+}
+
+.lens-auto {
+  border-bottom: 1px solid var(--text);
+  border-radius: 5px;
+  color: var(--accent);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paper-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--text);
+}
+
+.paper-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.paper-toggle-value {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.companion-toggle {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--text);
+}
+
+.companion-toggle.is-on .companion-dot {
+  box-shadow: none;
+}
+
+/* Compass sebagai tab kertas */
+.compass {
+  border: 1.5px solid var(--text);
+  border-radius: 3px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+}
+
+.compass a {
+  border-radius: 2px;
+  color: var(--muted);
+}
+
+.compass a:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.compass a.is-active {
+  background: var(--accent);
+  color: #fffdf9;
+}
+
+.compass-label {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+/* Tipografi editorial */
+.display-title {
+  color: var(--text);
+  letter-spacing: -0.05em;
+}
+
+.display-title em {
+  color: var(--accent);
+}
+
+.eyebrow,
+.section-index,
+.panel-kicker,
+.tag,
+.growth-head,
+.hero-stats dd,
+.portrait-caption,
+.metric-card span,
+.footer-brand span,
+.mock-kicker,
+.mock-bar small,
+.process-number,
+.principle-index {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.13em;
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: var(--accent);
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+
+.lede,
+.section-lead,
+.about-panel p,
+.principle-card p,
+.process-step p,
+.case-body > p:not(.eyebrow),
+.contact-card > p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.quote {
+  border-left: 2px solid var(--accent);
+  color: var(--text);
+}
+
+.section-index {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--text);
+  color: var(--paper-muted);
+}
+
+.section-index > span:first-child {
+  color: var(--accent);
+}
+
+.section-title {
+  color: var(--text);
+}
+
+/* Tombol kertas */
+.button {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.button--primary {
+  border: 1.5px solid var(--text);
+  background: var(--accent);
+  color: #fffdf9;
+  box-shadow: 3px 3px 0 var(--text);
+}
+
+.button--primary:hover {
+  background: var(--accent);
+  box-shadow: var(--shadow-press);
+  transform: translate(1px, 1px);
+}
+
+.button--ghost {
+  border: 1.5px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 3px 3px 0 var(--text);
+}
+
+.button--ghost:hover {
+  border-color: var(--text);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-press);
+  transform: translate(1px, 1px);
+}
+
+.hero-affiliation {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 2px 2px 0 var(--text);
+}
+
+.hero-affiliation:hover {
+  border-color: var(--text);
+  background: var(--accent-soft);
+}
+
+.hero-stats {
+  border-top: 1.5px solid var(--text);
+}
+
+.hero-stats dt {
+  color: var(--text);
+}
+
+/* Potret = foto tempel di jurnal */
+.portrait-ring {
+  border: 1px dashed rgba(28, 25, 23, 0.4);
+  border-radius: 8px;
+}
+
+.portrait-frame {
+  border: 1.5px solid var(--text);
+  border-radius: 3px;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--text);
+}
+
+.portrait-frame img {
+  filter: sepia(0.08) saturate(0.92) contrast(1.02);
+}
+
+.element-tag {
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.portrait-caption {
+  color: var(--paper-muted);
+}
+
+/* Kartu = index card / sticky note */
+.panel,
+.principle-card,
+.capability-card,
+.starting-point,
+.contact-card {
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+}
+
+.principle-card,
+.capability-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.principle-card:hover {
+  transform: rotate(1deg) translateY(-2px);
+}
+
+.capability-card:nth-child(odd):hover {
+  transform: rotate(-1deg) translateY(-2px);
+}
+
+.principle-card:active,
+.capability-card:active {
+  box-shadow: var(--shadow-press);
+  transform: translate(2px, 2px);
+}
+
+.principle-card::before,
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  width: 56px;
+  height: 16px;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  background: var(--tape);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.contact-card {
+  overflow: visible;
+}
+
+.about-panel p {
+  color: var(--muted);
+}
+
+.about-signature {
+  border-top: 1px dashed var(--text);
+}
+
+.about-signature > span:first-child {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  transform: rotate(-2deg);
+}
+
+.principle-index {
+  color: var(--accent);
+}
+
+.research-strip {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--text);
+}
+
+.research-strip span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.research-strip span + span {
+  border-left: 1px dashed rgba(28, 25, 23, 0.35);
+}
+
+.process-rail {
+  border-top: 1.5px solid var(--text);
+}
+
+.process-step + .process-step {
+  border-left: 1px dashed rgba(28, 25, 23, 0.35);
+}
+
+.process-number {
+  color: var(--accent);
+}
+
+.capability-card {
+  box-shadow: 3px 3px 0 var(--text);
+}
+
+.skill-dots span {
+  background: rgba(28, 25, 23, 0.16);
+}
+
+.skill-dots span.is-on {
+  background: var(--accent);
+}
+
+.starting-point {
+  box-shadow: 3px 3px 0 var(--text);
+}
+
+.tag {
+  border: 1px dashed var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Case study = archival plate */
+.case-card {
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--text);
+}
+
+.case-visual {
+  border-right: 1.5px solid var(--text);
+  background:
+    radial-gradient(circle at 18% 12%, var(--accent-soft), transparent 48%),
+    linear-gradient(140deg, #fffdf9, var(--surface-strong));
+}
+
+.case-card:nth-child(even) .case-visual {
+  border-left: 1.5px solid var(--text);
+}
+
+.mock-window {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--text);
+  transform: rotate(-0.7deg);
+}
+
+.case-card:hover .mock-window {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.mock-bar {
+  border-bottom: 1px solid var(--text);
+  background: var(--surface-strong);
+}
+
+.mock-bar span {
+  background: var(--text);
+  opacity: 0.22;
+}
+
+.mock-bar span:first-child {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.mock-body h3 {
+  color: var(--text);
+}
+
+.mock-chips span {
+  border: 1px solid var(--text);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.mock-chart {
+  border-top: 1px dashed var(--text);
+}
+
+.mock-chart span {
+  border: 1px solid var(--text);
+  border-bottom: 0;
+  background: linear-gradient(var(--accent), var(--accent-soft));
+}
+
+.case-open {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 2px 2px 0 var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+}
+
+.case-open:hover {
+  border-color: var(--text);
+  background: var(--accent);
+  color: #fffdf9;
+  box-shadow: 1px 1px 0 var(--text);
+  transform: translate(1px, 1px);
+}
+
+.metric-card {
+  border: 1px dashed var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  transform: rotate(-0.6deg);
+}
+
+.metric-card:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+.metric-card strong {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.metric-card span {
+  color: var(--paper-muted);
+  text-transform: uppercase;
+}
+
+.text-link {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+/* Garis waktu = halaman jurnal */
+.growth-list {
+  border-left: 1.5px solid var(--text);
+}
+
+.growth-dot {
+  border: 2px solid var(--canvas);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--text);
+}
+
+.growth-month {
+  color: var(--accent);
+}
+
+.growth-item summary {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+}
+
+.growth-item details p {
+  color: var(--muted);
+}
+
+.contact-card {
+  box-shadow: 6px 6px 0 var(--text);
+}
+
+.contact-mail {
+  color: var(--muted);
+}
+
+.contact-company {
+  border: 1px solid var(--text);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.contact-company img {
+  opacity: 1;
+}
+
+.contact-links {
+  border-top: 1px dashed var(--text);
+}
+
+.contact-links a,
+.contact-link {
+  color: var(--text);
+}
+
+.toast {
+  border: 1.5px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 3px 3px 0 var(--text);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1.5px solid var(--text);
+  color: var(--muted);
+}
+
+.footer-brand {
+  color: var(--muted);
+}
+
+.footer-brand img {
+  opacity: 1;
+}
+
+.footer-brand span {
+  border-left: 1px solid var(--text);
+}
+
+/* Modal = lembar kertas arsip */
+.modal-backdrop {
+  background: rgba(28, 25, 23, 0.32);
+  backdrop-filter: none;
+}
+
+.case-modal {
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 8px 8px 0 var(--text);
+}
+
+.case-modal-head {
+  border-bottom: 1.5px solid var(--text);
+}
+
+.icon-button {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--text);
+}
+
+.icon-button:hover {
+  border-color: var(--text);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.wireframe-compare {
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.wireframe--before {
+  background: #faf6f0;
+}
+
+.wireframe--after {
+  background: #eff6fa;
+}
+
+.wf-bar,
+.wf-block,
+.wf-line,
+.wf-pill,
+.wf-card {
+  border-radius: 1px;
+  background: rgba(28, 25, 23, 0.18);
+}
+
+.wf-bar--accent,
+.wf-pill {
+  background: var(--accent);
+}
+
+.wf-hero {
+  border: 1px dashed rgba(28, 25, 23, 0.35);
+}
+
+.wf-card {
+  border: 1px solid rgba(28, 25, 23, 0.35);
+  background: rgba(28, 25, 23, 0.04);
+}
+
+.wireframe-legend {
+  color: var(--paper-muted);
+  font-family: var(--font-mono);
+}
+
+.wireframe-range {
+  accent-color: var(--accent);
+}
+
+.case-process {
+  color: var(--muted);
+}
+
+/* Slime: bubble kertas, badan tetap seperti sebelumnya */
+.slime-greeting {
+  border: 1.5px solid #1c1917;
+  background: #fffdf9;
+  color: #1c1917;
+  font-family: var(--font-mono);
+  box-shadow: 3px 3px 0 #1c1917;
+  backdrop-filter: none;
+}
+
+.slime-greeting::after {
+  border-right: 1.5px solid #1c1917;
+  border-bottom: 1.5px solid #1c1917;
+  background: #fffdf9;
+}
+
+.slime-floor.is-sleeping .slime-pet {
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .principle-card:hover,
+  .capability-card:hover,
+  .principle-card:active,
+  .capability-card:active {
+    transform: none;
+  }
+}
+
+/* ----------------------------------------------------------------------
+   Adaptive stock: Night Cardstock
+   ---------------------------------------------------------------------- */
+.beone-logo-set {
+  display: inline-flex;
+  align-items: center;
+}
+
+.beone-logo--night {
+  display: none;
+}
+
+html[data-paper="night"] {
+  color-scheme: dark;
+  --text: #f5f2eb;
+  --muted: #a8a29e;
+  --paper-muted: #78716c;
+  --surface: #221f1d;
+  --surface-strong: #2a2623;
+  --line: rgba(245, 242, 235, 0.25);
+  --line-strong: rgba(245, 242, 235, 0.35);
+  --accent: #f87171;
+  --accent-soft: rgba(248, 113, 113, 0.15);
+  --canvas: #1c1715;
+  --tape: rgba(120, 113, 108, 0.35);
+  --shadow: 4px 4px 0 rgba(0, 0, 0, 0.65);
+  --shadow-press: 2px 2px 0 rgba(0, 0, 0, 0.65);
+}
+
+html[data-paper="night"][data-element="fire"] {
+  --accent: #f87171;
+  --accent-soft: rgba(248, 113, 113, 0.15);
+  --canvas: #1c1715;
+}
+
+html[data-paper="night"][data-element="earth"] {
+  --accent: #fbbf24;
+  --accent-soft: rgba(251, 191, 36, 0.15);
+  --canvas: #1b1814;
+}
+
+html[data-paper="night"][data-element="wind"] {
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --canvas: #14191d;
+}
+
+html[data-paper="night"][data-element="water"] {
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --canvas: #12181d;
+}
+
+html[data-paper="night"][data-element="plants"] {
+  --accent: #4ade80;
+  --accent-soft: rgba(74, 222, 128, 0.15);
+  --canvas: #141a16;
+}
+
+html[data-paper="night"] .paper-grain {
+  opacity: 0.03;
+  mix-blend-mode: screen;
+}
+
+html[data-paper="night"] .beone-logo--day {
+  display: none;
+}
+
+html[data-paper="night"] .beone-logo--night {
+  display: block;
+}
+
+html[data-paper="night"] .lens-bar {
+  background: color-mix(in srgb, var(--canvas) 94%, #000);
+}
+
+html[data-paper="night"] .brand-mark,
+html[data-paper="night"] .lens-button.is-active,
+html[data-paper="night"] .compass a.is-active,
+html[data-paper="night"] .button--primary,
+html[data-paper="night"] .case-open:hover,
+html[data-paper="night"] .skip-link {
+  color: #14110f;
+}
+
+html[data-paper="night"] ::selection {
+  color: #14110f;
+}
+
+html[data-paper="night"] .case-visual {
+  background:
+    radial-gradient(circle at 18% 12%, var(--accent-soft), transparent 48%),
+    linear-gradient(140deg, var(--surface), var(--surface-strong));
+}
+
+html[data-paper="night"] .wireframe--before {
+  background: #1c1715;
+}
+
+html[data-paper="night"] .wireframe--after {
+  background: #12181d;
+}
+
+html[data-paper="night"] .wf-bar,
+html[data-paper="night"] .wf-block,
+html[data-paper="night"] .wf-line,
+html[data-paper="night"] .wf-pill,
+html[data-paper="night"] .wf-card {
+  background: rgba(245, 242, 235, 0.16);
+}
+
+html[data-paper="night"] .wf-bar--accent,
+html[data-paper="night"] .wf-pill {
+  background: var(--accent);
+}
+
+html[data-paper="night"] .wf-hero {
+  border-color: rgba(245, 242, 235, 0.3);
+}
+
+html[data-paper="night"] .wf-card {
+  border-color: rgba(245, 242, 235, 0.3);
+  background: rgba(245, 242, 235, 0.04);
+}
+
+html[data-paper="night"] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+html[data-paper="night"] .slime-greeting {
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+html[data-paper="night"] .slime-greeting::after {
+  border-color: var(--text);
+  background: var(--surface);
+}
+
+html[data-paper="night"] .portrait-frame img {
+  filter: saturate(0.9) contrast(1.02);
+}
+
+html[data-paper="night"] .panel,
+html[data-paper="night"] .principle-card,
+html[data-paper="night"] .capability-card,
+html[data-paper="night"] .starting-point,
+html[data-paper="night"] .contact-card,
+html[data-paper="night"] .case-modal,
+html[data-paper="night"] .toast {
+  box-shadow: var(--shadow);
+}
+
+html[data-paper="night"] .case-card {
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.65);
+}
+
+html[data-paper="night"] .button--primary,
+html[data-paper="night"] .button--ghost,
+html[data-paper="night"] .hero-affiliation,
+html[data-paper="night"] .research-strip,
+html[data-paper="night"] .case-open,
+html[data-paper="night"] .icon-button,
+html[data-paper="night"] .companion-toggle,
+html[data-paper="night"] .paper-toggle {
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.65);
+}
+
+html[data-paper="night"] .brand-mark {
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
 }
