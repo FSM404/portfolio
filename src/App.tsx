@@ -1,4 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   profile,
   projects,
@@ -87,6 +93,14 @@ const PROCESS_STEPS = [
     title: "Deliver",
     body: "Membangun, menguji di alur nyata, membaca data, lalu memperbaiki tanpa drama.",
   },
+];
+
+const GREETINGS = [
+  "Hi! 👋",
+  "Hi there!",
+  "Welcome!",
+  "Need a designer?",
+  "Check out my work!",
 ];
 
 const PRINCIPLES = [
@@ -307,6 +321,121 @@ function SkillDots({ skill }: { skill: Skill }) {
   );
 }
 
+function useBlink() {
+  const [blink, setBlink] = useState(false);
+
+  useEffect(() => {
+    let next: number;
+    let close: number;
+    const schedule = () => {
+      next = window.setTimeout(
+        () => {
+          setBlink(true);
+          close = window.setTimeout(() => {
+            setBlink(false);
+            schedule();
+          }, 140);
+        },
+        3000 + Math.random() * 2000,
+      );
+    };
+    schedule();
+    return () => {
+      window.clearTimeout(next);
+      window.clearTimeout(close);
+    };
+  }, []);
+
+  return blink;
+}
+
+function SlimeArt({
+  element,
+  size = 52,
+  look = "idle",
+  blink = false,
+  sleepy = false,
+  direction = "center",
+}: {
+  element: ElementId;
+  size?: number;
+  look?: "up" | "down" | "idle";
+  blink?: boolean;
+  sleepy?: boolean;
+  direction?: "left" | "right" | "center";
+}) {
+  return (
+    <svg
+      className="slime-art"
+      width={size}
+      height={size}
+      viewBox="0 0 52 52"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        className="slime-body"
+        d="M26 5C12.7 5 4 16.4 4 30.5 4 42.5 12.8 49 26 49s22-6.5 22-18.5C48 16.4 39.3 5 26 5Z"
+      />
+      <ellipse
+        className="slime-shine"
+        cx="17"
+        cy="15"
+        rx="5.5"
+        ry="3.4"
+        transform="rotate(-25 17 15)"
+      />
+      <g key={element} className={`slime-crown slime-crown--${element}`}>
+        {element === "fire" && (
+          <path d="M26 5c-2-3 0-5 3-5 0 3 3 4 3 7 0 2-1.5 3.5-3.5 3.5S25 9 25 7.5c0-1 .5-1.7 1-2.5.4 1 1 1.6 2 1.6Z" />
+        )}
+        {element === "earth" && (
+          <>
+            <path d="m18 8-3-6 6 3.5Z" />
+            <path d="m34 8 3-6-6 3.5Z" />
+          </>
+        )}
+        {element === "wind" && (
+          <>
+            <path d="M5 22c-4-2-4-6 0-8 3 2 4 5 3 9Z" />
+            <path d="M47 22c4-2 4-6 0-8-3 2-4 5-3 9Z" />
+          </>
+        )}
+        {element === "water" && (
+          <>
+            <path d="M26 1c-2 3-4 5-4 7a4 4 0 0 0 8 0c0-2-2-4-4-7Z" />
+            <circle className="slime-bubble" cx="17" cy="34" r="2.2" />
+            <circle className="slime-bubble" cx="35" cy="29" r="1.4" />
+          </>
+        )}
+        {element === "plants" && (
+          <>
+            <path d="M26 7V2" />
+            <path d="M26 4C26 1 29 0 33 0c0 4-3 6-7 6Z" />
+            <path d="M26 5C26 2 23 1 19 1c0 4 3 6 7 6Z" />
+          </>
+        )}
+      </g>
+      {sleepy ? (
+        <g className="slime-eyes slime-eyes--sleepy">
+          <path d="M16 29h6M30 29h6" />
+        </g>
+      ) : (
+        <g className={`slime-gaze is-${direction}`}>
+          <g
+            className={`slime-eyes is-${look} ${blink ? "is-blinking" : ""}`}
+          >
+            <rect x="17" y="26" width="4" height="6" rx="2" />
+            <rect x="31" y="26" width="4" height="6" rx="2" />
+          </g>
+        </g>
+      )}
+      <path className="slime-mouth" d="M24 36c1.5 1.1 2.5 1.1 4 0" />
+    </svg>
+  );
+}
+
 function SectionHead({
   index,
   element,
@@ -479,12 +608,160 @@ export default function App() {
   const [locked, setLocked] = useState<ElementId | null>(null);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
+  const [companionOn, setCompanionOn] = useState(true);
+  const [scrollMotion, setScrollMotion] = useState<"idle" | "up" | "down">(
+    "idle",
+  );
+  const [slimeX, setSlimeX] = useState(12);
+  const [slimeDir, setSlimeDir] = useState<"left" | "right" | "center">(
+    "center",
+  );
+  const [hopPhase, setHopPhase] = useState<
+    "idle" | "crouch" | "air" | "land" | "greeting"
+  >("idle");
+  const [greeting, setGreeting] = useState<string | null>(null);
+  const [footerHover, setFooterHover] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const activeSection = useActiveSection();
   const currentElement =
     SECTIONS.find((section) => section.id === activeSection)?.element ?? "fire";
   const activeElement = locked ?? currentElement;
+  const activeMeta =
+    SECTIONS.find((section) => section.id === activeSection) ?? SECTIONS[0];
+  const activeIndex = SECTIONS.findIndex(
+    (section) => section.id === activeMeta.id,
+  );
+  const activeElementMeta = ELEMENT_BY_ID[activeElement];
+  const slimeLabel = `${String(activeIndex + 1).padStart(2, "0")} · ${activeElementMeta.name} — ${activeMeta.label}`;
+  const blink = useBlink();
+  const lastScrollY = useRef(0);
+  const idleTimer = useRef<number | undefined>(undefined);
+  const slimeXRef = useRef(12);
+  const greetingRef = useRef<string | null>(null);
+  const greetingTimer = useRef<number | undefined>(undefined);
+  const greetPhaseTimer = useRef<number | undefined>(undefined);
+  const sleeping = !!activeProject || footerHover;
+  const look =
+    scrollMotion === "down" ? "down" : scrollMotion === "up" ? "up" : "idle";
+
+  const showGreeting = useCallback((message?: string) => {
+    const text =
+      message ??
+      GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+    greetingRef.current = text;
+    setGreeting(text);
+    window.clearTimeout(greetingTimer.current);
+    greetingTimer.current = window.setTimeout(() => {
+      greetingRef.current = null;
+      setGreeting(null);
+    }, 3000);
+  }, []);
 
   useReveal();
+
+  // Preferensi reduced motion (ikut perubahan sistem).
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Arah pandang mengikuti scroll.
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastScrollY.current) > 2) {
+        setScrollMotion(y > lastScrollY.current ? "down" : "up");
+      }
+      lastScrollY.current = y;
+      window.clearTimeout(idleTimer.current);
+      idleTimer.current = window.setTimeout(() => setScrollMotion("idle"), 160);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(idleTimer.current);
+    };
+  }, []);
+
+  // Patroli hopping + sapaan berkala di sepanjang lantai viewport.
+  useEffect(() => {
+    if (!companionOn || sleeping) return;
+    const timers: number[] = [];
+    const later = (fn: () => void, ms: number) => {
+      timers.push(window.setTimeout(fn, ms));
+    };
+    const hop = () => {
+      if (greetingRef.current) return;
+      const min = 10;
+      const max = window.innerWidth < 768 ? 78 : 85;
+      let next = min + Math.random() * (max - min);
+      if (Math.abs(next - slimeXRef.current) < 12) {
+        next =
+          next < 50 ? Math.min(max, next + 18) : Math.max(min, next - 18);
+      }
+      setSlimeDir(next > slimeXRef.current ? "right" : "left");
+      slimeXRef.current = next;
+      setSlimeX(next);
+      setHopPhase("crouch");
+      later(() => {
+        if (!greetingRef.current) setHopPhase("air");
+      }, 150);
+      later(() => {
+        if (!greetingRef.current) setHopPhase("land");
+      }, 500);
+      later(() => {
+        if (greetingRef.current) return;
+        setHopPhase("idle");
+        setSlimeDir("center");
+      }, 820);
+    };
+    const loopHop = () => {
+      later(
+        () => {
+          if (greetingRef.current) {
+            loopHop();
+            return;
+          }
+          hop();
+          loopHop();
+        },
+        2600 + Math.random() * 2200,
+      );
+    };
+    const loopGreet = () => {
+      later(
+        () => {
+          showGreeting();
+          setHopPhase("greeting");
+          later(() => setHopPhase("idle"), 700);
+          loopGreet();
+        },
+        8000 + Math.random() * 4000,
+      );
+    };
+    if (!reducedMotion) loopHop();
+    loopGreet();
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [companionOn, sleeping, reducedMotion, showGreeting]);
+
+  // Saat tidur: hentikan lompatan dan kembali ke kiri bawah.
+  useEffect(() => {
+    if (!sleeping) return;
+    setHopPhase("idle");
+    setSlimeDir("center");
+  }, [sleeping]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(greetingTimer.current);
+      window.clearTimeout(greetPhaseTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     document.documentElement.dataset.element = activeElement;
@@ -503,6 +780,21 @@ export default function App() {
     } catch {
       window.location.href = `mailto:${profile.contacts.email}`;
     }
+  };
+
+  const greetOnHover = () => {
+    if (companionOn && !sleeping) showGreeting();
+  };
+
+  const greetOnClick = () => {
+    if (!companionOn) return;
+    showGreeting("Hi! 👋");
+    setHopPhase("greeting");
+    window.clearTimeout(greetPhaseTimer.current);
+    greetPhaseTimer.current = window.setTimeout(
+      () => setHopPhase("idle"),
+      700,
+    );
   };
 
   return (
@@ -539,6 +831,14 @@ export default function App() {
             </button>
           )}
         </div>
+        <button
+          className={`companion-toggle ${companionOn ? "is-on" : ""}`}
+          onClick={() => setCompanionOn((previous) => !previous)}
+          aria-pressed={companionOn}
+        >
+          <span className="companion-dot" aria-hidden="true" />
+          Pet: {companionOn ? "On" : "Off"}
+        </button>
       </header>
 
       <nav className="compass" aria-label="Elemental compass">
@@ -562,6 +862,35 @@ export default function App() {
         })}
       </nav>
 
+      {companionOn && (
+        <div
+          className={`slime-floor ${sleeping ? "is-sleeping" : ""} ${reducedMotion ? "is-reduced" : ""}`}
+          style={{
+            left: sleeping || reducedMotion ? 24 : `${slimeX}%`,
+          }}
+        >
+          {greeting && !sleeping && (
+            <div className="slime-greeting" role="status">
+              {greeting}
+            </div>
+          )}
+          <button
+            className={`slime-pet is-${hopPhase} is-${slimeDir}`}
+            onClick={greetOnClick}
+            onMouseEnter={greetOnHover}
+            aria-label={`Pet ${slimeLabel}`}
+          >
+            <SlimeArt
+              element={activeElement}
+              look={look}
+              blink={blink}
+              sleepy={sleeping}
+              direction={slimeDir}
+            />
+          </button>
+        </div>
+      )}
+
       <main id="main" className="page">
         {/* 01 · FIRE */}
         <section id="hero" className="section hero" aria-labelledby="hero-title">
@@ -583,6 +912,23 @@ export default function App() {
               sebagai bahan bakar.
             </p>
             <p className="quote">{profile.tagline}</p>
+            <a
+              className="hero-affiliation"
+              href={profile.companyUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                src={asset("beone-logo-white.png")}
+                alt=""
+                width="483"
+                height="169"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{profile.role} · {profile.company}</span>
+              <Icon name="arrow-up-right" size={13} />
+            </a>
             <div className="hero-actions">
               <a className="button button--primary" href="#projects">
                 Lihat case study
@@ -828,7 +1174,12 @@ export default function App() {
               ))}
             </ol>
 
-            <aside className="contact-card reveal" aria-labelledby="contact-title">
+            <aside
+              className="contact-card reveal"
+              aria-labelledby="contact-title"
+              onMouseEnter={() => setFooterHover(true)}
+              onMouseLeave={() => setFooterHover(false)}
+            >
               <p className="eyebrow">Instant contact</p>
               <h3>Mari bikin sesuatu yang berguna.</h3>
               <p>
@@ -842,6 +1193,23 @@ export default function App() {
               <a className="contact-mail" href={`mailto:${profile.contacts.email}`}>
                 <Icon name="mail" size={16} />
                 {profile.contacts.email}
+              </a>
+              <a
+                className="contact-company"
+                href={profile.companyUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src={asset("beone-logo-white.png")}
+                  alt=""
+                  width="483"
+                  height="169"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{profile.company}</span>
+                <Icon name="arrow-up-right" size={13} />
               </a>
               <div className="contact-links">
                 <a
@@ -871,7 +1239,27 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="site-footer">
+      <footer
+        className="site-footer"
+        onMouseEnter={() => setFooterHover(true)}
+        onMouseLeave={() => setFooterHover(false)}
+      >
+        <a
+          className="footer-brand"
+          href={profile.companyUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            src={asset("beone-logo-white.png")}
+            alt="BeOne Optima Solusi"
+            width="483"
+            height="169"
+            loading="lazy"
+            decoding="async"
+          />
+          <span>Intern Fullstack</span>
+        </a>
         <span>© 2026 {profile.name}</span>
         <span>Elemental portfolio · React + Vite</span>
       </footer>
