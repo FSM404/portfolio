@@ -24,6 +24,10 @@ export type Project = {
   result: string;
   metrics: ProjectMetric[];
   gallery?: ProjectShot[];
+  /** Tampilkan slider wireframe generik di detail case study. */
+  showWireframe?: boolean;
+  /** Catatan jujur bila dokumentasi visual terbatas. */
+  note?: string;
 };
 
 export type TimelineStop = {
@@ -85,6 +89,7 @@ export const projects: Project[] = [
       { value: "Desktop", label: "viewport teruji otomatis" },
       { value: "JMeter", label: "skenario beban dijalankan" },
     ],
+    note: "Dokumentasi visual periode QC terbatas. Case study ini merangkum metode, alat, dan temuan yang masih dapat dipertanggungjawabkan tanpa menampilkan artefak yang tidak tersedia.",
   },
   {
     id: "gateway",
@@ -118,6 +123,7 @@ export const projects: Project[] = [
       { value: "2 engine", label: "WWEBJS + Baileys" },
       { value: "401 → 201", label: "webhook delivery dipulihkan" },
     ],
+    showWireframe: false,
     gallery: [
       { src: "gateway/dashboard.png", label: "Dashboard operator" },
       { src: "gateway/numbers.png", label: "Manajemen nomor WhatsApp" },

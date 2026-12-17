@@ -565,9 +565,11 @@ function WireframeCompare() {
 function CaseStudyModal({
   project,
   onClose,
+  onZoom,
 }: {
   project: Project;
   onClose: () => void;
+  onZoom: (src: string, alt: string) => void;
 }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -611,6 +613,8 @@ function CaseStudyModal({
           </button>
         </div>
 
+        {project.note && <p className="case-note">{project.note}</p>}
+
         <div className="case-modal-grid">
           <div className="case-modal-copy">
             <h3>Problem</h3>
@@ -633,7 +637,7 @@ function CaseStudyModal({
           </div>
 
           <div className="case-modal-visual">
-            <WireframeCompare />
+            {project.showWireframe !== false && <WireframeCompare />}
             <div className="metric-grid">
               {project.metrics.map((metric) => (
                 <div key={metric.label} className="metric-card">
@@ -656,12 +660,20 @@ function CaseStudyModal({
             <div className="case-gallery-grid">
               {project.gallery.map((shot) => (
                 <figure key={shot.src}>
-                  <img
-                    src={asset(shot.src)}
-                    alt={`Screenshot ${shot.label}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <button
+                    className="zoom-button"
+                    onClick={() =>
+                      onZoom(asset(shot.src), `Screenshot ${shot.label}`)
+                    }
+                    aria-label={`Perbesar screenshot ${shot.label}`}
+                  >
+                    <img
+                      src={asset(shot.src)}
+                      alt={`Screenshot ${shot.label}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
                   <figcaption>{shot.label}</figcaption>
                 </figure>
               ))}
@@ -676,6 +688,7 @@ function CaseStudyModal({
 // === [3] EKSEKUSI UTAMA / PUBLIC API (PEMANGGILAN SEBARIS) ===
 export default function App() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [companionOn, setCompanionOn] = useState(true);
   const [paperMode, setPaperMode] = useState<"auto" | "day" | "night">(() => {
@@ -862,6 +875,21 @@ export default function App() {
     },
     [],
   );
+
+  // Lightbox gambar: Escape menutup, scroll halaman dikunci.
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setZoom(null);
+    };
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [zoom]);
 
   useEffect(() => {
     document.documentElement.dataset.element = activeElement;
@@ -1223,30 +1251,79 @@ export default function App() {
             {projects.map((project, index) => (
               <article key={project.id} className="case-card reveal">
                 <div className="case-visual">
-                  <div className="mock-window">
-                    <div className="mock-bar">
-                      <span />
-                      <span />
-                      <span />
-                      <small>{project.tag}</small>
-                    </div>
-                    <div className="mock-body">
-                      <span className="mock-kicker">0{index + 1} · Studi kasus</span>
-                      <h3>{project.title}</h3>
-                      <div className="mock-chips">
-                        {project.stack.slice(0, 4).map((item) => (
-                          <span key={item}>{item}</span>
+                  {project.gallery?.length ? (
+                    <div className="case-preview">
+                      <figure>
+                        <button
+                          className="zoom-button"
+                          onClick={() =>
+                            setZoom({
+                              src: asset(project.gallery![0].src),
+                              alt: `Screenshot ${project.gallery![0].label}`,
+                            })
+                          }
+                          aria-label={`Perbesar screenshot ${project.gallery[0].label}`}
+                        >
+                          <img
+                            src={asset(project.gallery[0].src)}
+                            alt={`Screenshot ${project.gallery[0].label}`}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </button>
+                        <figcaption>{project.gallery[0].label}</figcaption>
+                      </figure>
+                      <div className="case-preview-strip">
+                        {project.gallery.slice(1, 4).map((shot) => (
+                          <button
+                            key={shot.src}
+                            className="zoom-button"
+                            onClick={() =>
+                              setZoom({
+                                src: asset(shot.src),
+                                alt: `Screenshot ${shot.label}`,
+                              })
+                            }
+                            aria-label={`Perbesar screenshot ${shot.label}`}
+                          >
+                            <img
+                              src={asset(shot.src)}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </button>
                         ))}
                       </div>
-                      <div className="mock-chart" aria-hidden="true">
-                        <span style={{ height: "38%" }} />
-                        <span style={{ height: "62%" }} />
-                        <span style={{ height: "48%" }} />
-                        <span style={{ height: "82%" }} />
-                        <span style={{ height: "66%" }} />
+                    </div>
+                  ) : (
+                    <div className="mock-window">
+                      <div className="mock-bar">
+                        <span />
+                        <span />
+                        <span />
+                        <small>{project.tag}</small>
+                      </div>
+                      <div className="mock-body">
+                        <span className="mock-kicker">
+                          0{index + 1} · Studi kasus
+                        </span>
+                        <h3>{project.title}</h3>
+                        <div className="mock-chips">
+                          {project.stack.slice(0, 4).map((item) => (
+                            <span key={item}>{item}</span>
+                          ))}
+                        </div>
+                        <div className="mock-chart" aria-hidden="true">
+                          <span style={{ height: "38%" }} />
+                          <span style={{ height: "62%" }} />
+                          <span style={{ height: "48%" }} />
+                          <span style={{ height: "82%" }} />
+                          <span style={{ height: "66%" }} />
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
                   <button
                     className="case-open"
                     onClick={() => setActiveProject(project)}
@@ -1391,7 +1468,32 @@ export default function App() {
         <CaseStudyModal
           project={activeProject}
           onClose={() => setActiveProject(null)}
+          onZoom={(src, alt) => setZoom({ src, alt })}
         />
+      )}
+
+      {zoom && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoom.alt}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setZoom(null);
+          }}
+        >
+          <button
+            className="lightbox-close"
+            onClick={() => setZoom(null)}
+            aria-label="Tutup gambar"
+          >
+            <Icon name="x" size={22} />
+          </button>
+          <figure>
+            <img src={zoom.src} alt={zoom.alt} />
+            <figcaption>{zoom.alt}</figcaption>
+          </figure>
+        </div>
       )}
     </div>
   );
