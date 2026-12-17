@@ -85,21 +85,32 @@ export const projects: Project[] = [
     tag: "Integrasi",
     title: "Gateway & Inbox Pesan Dua Arah",
     problem:
-      "Sistem inbox dan gateway perlu berbicara dengan layanan pengirim pesan lokal tanpa membocorkan kredensial atau detail teknis yang tidak perlu.",
+      "Sistem inbox dan gateway perlu berbicara dua arah dengan layanan pengirim pesan lokal: pesan, reaksi, edit, dan status harus sampai tanpa membocorkan kredensial, sementara kegagalan webhook mudah tidak terlihat.",
     role:
-      "Menghubungkan alur kirim dan terima antara gateway dan inbox, memastikan status pengiriman tercatat, serta menambah pengiriman massal termasuk ke grup.",
-    stack: ["NestJS", "Prisma", "PostgreSQL", "Redis", "BullMQ", "Socket.IO"],
+      "Menghubungkan alur kirim dan terima antara gateway dan inbox di kedua engine WhatsApp, menyelaraskan kontrak reaksi/edit, menjaga kredensial webhook, serta menulis dokumentasi serah terima.",
+    stack: [
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Socket.IO",
+      "whatsapp-web.js",
+      "Baileys",
+      "Jest",
+    ],
     process: [
       "Memisahkan data yang boleh ditampilkan dari data yang harus tetap tersembunyi.",
-      "Melacak status setiap pengiriman dari antrean sampai selesai.",
-      "Menguji percakapan balik-balik agar pesan masuk dan keluar saling terhubung.",
-      "Menambahkan aturan agar satu grup menerima satu pesan, bukan satu per anggota.",
+      "Melacak status setiap pengiriman dari antrean sampai selesai dan menandai pesan yang diedit.",
+      "Meneruskan reaksi dan edit masuk sebagai event native, bukan teks emoji yang di-flatten.",
+      "Mendiagnosis webhook 401: API key target inbox, sinkronisasi secret, dan health per target.",
+      "Menguji percakapan balik-balik serta aturan satu grup menerima satu pesan, bukan satu per anggota.",
     ],
     result:
-      "Komunikasi dua arah antara gateway dan inbox terverifikasi, status terkirim/gagal tercatat rapi, dan pengiriman massal tetap aman dipakai.",
+      "Event reaksi/edit dari customer diproses di kedua engine, target webhook inbox punya guard dan health check, dan kegagalan 401 yang sebelumnya diam kini bisa ditelusuri. Seluruh test backend lulus.",
     metrics: [
-      { value: "2 arah", label: "kirim & terima terhubung" },
-      { value: "Grup", label: "satu pesan per grup" },
+      { value: "2 engine", label: "WWEBJS + Baileys" },
+      { value: "401 → 201", label: "webhook delivery dipulihkan" },
     ],
   },
 ];
@@ -151,7 +162,7 @@ export const timeline: TimelineStop[] = [
     month: "Desember",
     title: "Bulan terakhir",
     story:
-      "Bulan terakhir dipakai untuk merapikan sisa pekerjaan, menyiapkan serah terima, serta menyelesaikan portofolio dan catatan akhir menjelang penutupan PKL pada 22 Desember.",
+      "Bulan terakhir dipakai untuk merapikan sisa pekerjaan gateway: menyelaraskan kontrak reaksi/edit, memperbaiki kredensial webhook yang sempat menghasilkan 401, menambah health check target, lalu menyiapkan dokumentasi serah terima untuk PIC inbox dan mobile. Portofolio dan catatan akhir ikut diselesaikan menjelang penutupan PKL pada 22 Desember.",
     lesson: "Menutup pekerjaan dengan rapi sama pentingnya dengan memulainya.",
   },
   {
@@ -178,6 +189,8 @@ export const skillsAfter: Skill[] = [
   { name: "Playwright & Quality Control", level: 4 },
   { name: "JMeter untuk uji beban", level: 3 },
   { name: "Realtime dengan Socket.IO", level: 3 },
+  { name: "Webhook reliability & observability", level: 3 },
+  { name: "Dokumentasi teknis & handover", level: 4 },
   { name: "Aksesibilitas & responsivitas", level: 4 },
   { name: "AI-assisted development", level: 4 },
 ];
