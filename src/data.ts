@@ -8,6 +8,11 @@ export type ProjectMetric = {
   label: string;
 };
 
+export type ProjectShot = {
+  src: string;
+  label: string;
+};
+
 export type Project = {
   id: string;
   tag: string;
@@ -18,6 +23,7 @@ export type Project = {
   process: string[];
   result: string;
   metrics: ProjectMetric[];
+  gallery?: ProjectShot[];
 };
 
 export type TimelineStop = {
@@ -111,6 +117,15 @@ export const projects: Project[] = [
     metrics: [
       { value: "2 engine", label: "WWEBJS + Baileys" },
       { value: "401 → 201", label: "webhook delivery dipulihkan" },
+    ],
+    gallery: [
+      { src: "gateway/dashboard.png", label: "Dashboard operator" },
+      { src: "gateway/numbers.png", label: "Manajemen nomor WhatsApp" },
+      { src: "gateway/send-message.png", label: "Kirim pesan" },
+      { src: "gateway/message-log-usage.png", label: "Message log & usage" },
+      { src: "gateway/webhooks.png", label: "Target webhook" },
+      { src: "gateway/api-docs.png", label: "API docs" },
+      { src: "gateway/settings.png", label: "Pengaturan akun" },
     ],
   },
 ];

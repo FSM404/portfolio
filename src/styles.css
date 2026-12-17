@@ -1436,6 +1436,68 @@ button {
   padding-top: 28px;
 }
 
+.case-gallery {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1.5px solid var(--text);
+}
+
+.case-gallery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.case-gallery-head span {
+  color: var(--paper-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.case-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--text);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.case-gallery figure:hover {
+  transform: rotate(-0.5deg) translateY(-2px);
+}
+
+.case-gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--text);
+  background: #f5efe6;
+}
+
+.case-gallery figcaption {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
 .case-modal-copy h3,
 .case-modal-visual h3 {
   margin: 22px 0 8px;

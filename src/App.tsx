@@ -646,6 +646,28 @@ function CaseStudyModal({
             <p>{project.result}</p>
           </div>
         </div>
+
+        {project.gallery?.length ? (
+          <div className="case-gallery">
+            <div className="case-gallery-head">
+              <p className="eyebrow">Interface gallery</p>
+              <span>{project.gallery.length} layar</span>
+            </div>
+            <div className="case-gallery-grid">
+              {project.gallery.map((shot) => (
+                <figure key={shot.src}>
+                  <img
+                    src={asset(shot.src)}
+                    alt={`Screenshot ${shot.label}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>{shot.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );
